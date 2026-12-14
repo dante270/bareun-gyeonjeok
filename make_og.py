@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """바른견적연구소 랜딩페이지 OG 이미지(1200x630) 생성."""
 from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+LOGO_MARK = BASE / "assets" / "logo-mark.png"
 
 W, H = 1200, 630
 NAVY = (27, 42, 74)
@@ -29,18 +33,16 @@ d.ellipse([880, -180, 1420, 360], outline=(212, 175, 55, 60), width=2)
 d.ellipse([820, -120, 1360, 420], outline=(255, 255, 255), width=1)
 
 
-def mark(cx, cy, s):
-    """지붕(골드) + 체크(화이트) 심볼."""
-    # 지붕
-    d.line([(cx - s, cy), (cx, cy - s * 0.78)], fill=GOLD, width=int(s * 0.22), joint="curve")
-    d.line([(cx, cy - s * 0.78), (cx + s, cy)], fill=GOLD, width=int(s * 0.22), joint="curve")
-    # 체크
-    d.line([(cx - s * 0.42, cy + s * 0.34), (cx - s * 0.05, cy + s * 0.72)], fill=WHITE, width=int(s * 0.24), joint="curve")
-    d.line([(cx - s * 0.05, cy + s * 0.72), (cx + s * 0.60, cy + s * 0.02)], fill=WHITE, width=int(s * 0.24), joint="curve")
+def mark(cx, cy, h_px):
+    """A안 확정 심볼(집 프레임 + 체크) PNG를 그대로 합성."""
+    m = Image.open(str(LOGO_MARK)).convert("RGBA")
+    s = h_px / m.height
+    m = m.resize((max(1, int(m.width * s)), h_px), Image.LANCZOS)
+    img.paste(m, (int(cx - m.width / 2), int(cy - m.height / 2)), m)
 
 
 # 브랜드 헤더
-mark(96, 96, 26)
+mark(96, 96, 58)
 f_brand = ImageFont.truetype(FB, 34)
 d.text((136, 74), "바른견적연구소", font=f_brand, fill=WHITE)
 f_tag = ImageFont.truetype(FR, 21)
