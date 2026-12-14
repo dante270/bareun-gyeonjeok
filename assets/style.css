@@ -210,12 +210,28 @@ button { font: inherit; color: inherit; }
 .hero {
   position: relative;
   background:
-    radial-gradient(1000px 480px at 78% -10%, rgba(212, 175, 55, .16), transparent 62%),
-    radial-gradient(760px 420px at 6% 0%, rgba(255, 111, 15, .10), transparent 60%),
-    linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
-  color: var(--white);
+    radial-gradient(900px 430px at 84% -14%, rgba(212, 175, 55, .20), transparent 62%),
+    radial-gradient(680px 380px at 2% -8%, rgba(255, 111, 15, .07), transparent 58%),
+    linear-gradient(180deg, #f6f8fb 0%, #ffffff 92%);
+  color: var(--navy);
   padding: 56px 0 64px;
   overflow: hidden;
+}
+
+/* 히어로 바탕의 얇은 건축 도면 그리드 */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(27, 42, 74, .055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 42, 74, .055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(27, 42, 74, .028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 42, 74, .028) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .3) 64%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .3) 64%, transparent 100%);
+  pointer-events: none;
 }
 
 .hero::after {
@@ -225,8 +241,10 @@ button { font: inherit; color: inherit; }
   top: -120px;
   width: 420px;
   height: 420px;
-  border: 1px solid rgba(212, 175, 55, .38);
+  border: 1px solid rgba(212, 175, 55, .55);
   border-radius: 50%;
+  outline: 1px solid rgba(27, 42, 74, .07);
+  outline-offset: 22px;
   pointer-events: none;
 }
 
@@ -237,9 +255,10 @@ button { font: inherit; color: inherit; }
 .hero__inner { position: relative; z-index: 1; }
 
 .hero .eyebrow {
-  color: var(--gold);
-  background: rgba(255, 255, 255, .07);
-  border-color: rgba(212, 175, 55, .38);
+  color: var(--navy);
+  background: rgba(255, 255, 255, .86);
+  border-color: rgba(27, 42, 74, .10);
+  box-shadow: 0 1px 2px rgba(27, 42, 74, .05);
 }
 
 .hero h1 {
@@ -251,17 +270,26 @@ button { font: inherit; color: inherit; }
   max-width: 760px;
 }
 
-.hero h1 .hl { color: var(--gold); }
-.hero h1 .hl2 { color: var(--orange); }
+.hero h1 .hl { color: #a9821b; }
+.hero h1 .hl2 { color: var(--orange-dark); }
 
 .hero__sub {
   margin: 0 0 30px;
   font-size: clamp(15px, 3.6vw, 18px);
-  color: rgba(255, 255, 255, .84);
+  color: var(--muted);
   max-width: 620px;
 }
 
-.hero__sub strong { color: var(--white); font-weight: 700; }
+.hero__sub strong { color: var(--navy); font-weight: 700; }
+
+/* 밝은 히어로 위 보조 버튼 */
+.hero .btn--line {
+  background: rgba(255, 255, 255, .9);
+  color: var(--navy);
+  border-color: rgba(27, 42, 74, .18);
+}
+
+.hero .btn--line:hover { border-color: var(--navy); color: var(--navy); }
 
 .hero__cta {
   display: flex;
@@ -282,7 +310,7 @@ button { font: inherit; color: inherit; }
   padding: 0;
   list-style: none;
   font-size: 13.5px;
-  color: rgba(255, 255, 255, .66);
+  color: var(--muted);
 }
 
 .hero__meta li { display: inline-flex; align-items: center; gap: 7px; }
@@ -304,21 +332,21 @@ button { font: inherit; color: inherit; }
   margin: 40px 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(255, 255, 255, .12);
+  border-top: 1px solid rgba(27, 42, 74, .12);
   padding-top: 26px;
 }
 
 .hero__stats b {
   display: block;
   font-size: clamp(20px, 5vw, 28px);
-  color: var(--gold);
+  color: var(--navy);
   letter-spacing: -.02em;
   line-height: 1.2;
 }
 
 .hero__stats span {
   font-size: 12.5px;
-  color: rgba(255, 255, 255, .66);
+  color: var(--muted);
   letter-spacing: -.01em;
 }
 
