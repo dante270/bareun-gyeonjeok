@@ -254,6 +254,25 @@ button { font: inherit; color: inherit; }
 
 .hero__inner { position: relative; z-index: 1; }
 
+/* 넓은 화면에서 오른쪽 빈 공간을 채우는 은은한 브랜드 마크 워터마크 */
+.hero__mark {
+  position: absolute;
+  right: 7%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-4deg);
+  width: 300px;
+  height: 300px;
+  opacity: .08;
+  pointer-events: none;
+  display: none;
+}
+
+.hero__mark svg { width: 100%; height: 100%; }
+
+@media (min-width: 1000px) {
+  .hero__mark { display: block; }
+}
+
 .hero .eyebrow {
   color: var(--navy);
   background: rgba(255, 255, 255, .86);
