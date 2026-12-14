@@ -557,13 +557,15 @@ button { font: inherit; color: inherit; }
 
 .types {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: 1fr;
+  gap: 7px;
   margin: 0 0 26px;
 }
 
+/* 좁은 화면에서는 한 줄에 하나씩(긴 이름이 어색하게 잘리지 않도록),
+   560px 이상에서 2단 칩 그리드로 */
 @media (min-width: 560px) {
-  .types { gap: 10px; }
+  .types { grid-template-columns: 1fr 1fr; gap: 10px; }
 }
 
 .type {
@@ -571,8 +573,8 @@ button { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 12px 11px;
-  min-height: 48px;
+  padding: 12px 14px;
+  min-height: 46px;
   border: 1.5px solid var(--line);
   border-radius: 12px;
   background: var(--white);
