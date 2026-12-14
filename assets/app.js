@@ -1,0 +1,448 @@
+/* =========================================================
+   바른견적연구소 랜딩페이지 — app.js
+   계산기 · 신청서 · 샘플 확대 · 복사/메일/DM
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   ▼▼▼ 설정 (여기만 고치면 됩니다) ▼▼▼
+   자동 접수를 켜려면 SUBMIT_WEBHOOK_URL 에 주소를 넣으세요.
+   - Google Apps Script 웹앱(doPost) / Formspree / Zapier / Make 등
+     JSON(POST)을 받아 주는 곳이면 그대로 동작합니다.
+   - 비워 두면 웹훅 전송을 건너뛰고, 아래 '요약 복사 · 메일 · 인스타 DM'
+     방식만 사용합니다 (지금 상태).
+   --------------------------------------------------------- */
+const CONFIG = {
+  SUBMIT_WEBHOOK_URL: '', // 예) 'https://script.google.com/macros/s/.../exec'
+  CONTACT_EMAIL: 'kymin8112@gmail.com',
+  INSTAGRAM: 'bareun_gyeonjeok',
+};
+
+/* ---------------------------------------------------------
+   공사 유형별 평당 개산 단가 (원/평, VAT 별도)
+   근거: 2026년 하반기 시중노임·자재 유통시세 및 표준단가 DB,
+        실제 접수 견적 사례를 평당으로 환산한 참고 범위
+   --------------------------------------------------------- */
+const TYPES = {
+  warehouse: {
+    label: '경량철골 창고',
+    min: 1_000_000,
+    max: 1_600_000,
+    scale: true,
+    basis: '철골·판넬·바닥 콘크리트·창호·기본 전기 포함 기준',
+    cases: '참고 사례 — 130평 실속형 경량 창고 1억 3,000만 원',
+  },
+  factory: {
+    label: '철골조 공장',
+    min: 2_300_000,
+    max: 3_200_000,
+    scale: true,
+    basis: 'H빔 골조·내화도장·판넬·바닥·창호·소방 포함 기준',
+    cases: '참고 사례 — 100평 일반 철골조 공장 2억 8,200만 ~ 2억 9,800만 원',
+  },
+  commercial: {
+    label: '철골조 근생(상가)',
+    min: 2_900_000,
+    max: 4_200_000,
+    scale: true,
+    basis: '마감·설비 포함 2층 규모 기준',
+    cases: '용도·층수·마감 등급에 따라 차이가 가장 큰 유형입니다',
+  },
+  reno: {
+    label: '주거 올수리',
+    min: 900_000,
+    max: 1_400_000,
+    scale: false,
+    basis: '철거·설비 교체·마감·도배 포함 기준',
+    cases: '참고 단가 — 24평 표준 올수리 약 2,345만 원 (평당 약 98만 원)',
+  },
+};
+
+/* ---------- 원화 표기 ---------- */
+const UNIT = 100_000; // 10만 원 단위 반올림
+
+function fmtWon(n) {
+  if (!isFinite(n) || n <= 0) return '—';
+  let v = Math.round(n / UNIT) * UNIT;
+  let eok = Math.floor(v / 1e8);
+  let man = Math.round((v % 1e8) / 1e4);
+  if (man >= 10000) {
+    eok += 1;
+    man -= 10000;
+  }
+  const manStr = man.toLocaleString('ko-KR');
+  if (eok > 0 && man > 0) return `${eok}억 ${manStr}만 원`;
+  if (eok > 0) return `${eok}억 원`;
+  return `${manStr}만 원`;
+}
+
+function fmtMan(n) {
+  return Math.round(n / 1e4).toLocaleString('ko-KR');
+}
+
+/* ---------- 규모 보정 (클수록 평당 단가 완만히 하락) ---------- */
+function areaFactor(pyeong) {
+  const p = Number(pyeong) || 0;
+  if (p <= 0) return 1;
+  const f = p <= 100 ? 1 + (100 - p) * 0.0012 : 1 - Math.min(0.22, (p - 100) * 0.00075);
+  return Math.min(1.15, Math.max(0.78, f));
+}
+
+/* =========================================================
+   계산기
+   ========================================================= */
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+const areaInput = $('#areaInput');
+const areaRange = $('#areaRange');
+const resultType = $('#resultType');
+const resultRange = $('#resultRange');
+const resultPerPy = $('#resultPerPy');
+const resultBasisLine = $('#resultBasisLine');
+const resultCaseLine = $('#resultCaseLine');
+
+let lastCalc = null;
+
+function currentTypeKey() {
+  const el = document.querySelector('input[name="ctype"]:checked');
+  return el ? el.value : 'warehouse';
+}
+
+function clampArea(v) {
+  const n = Math.round(Number(v));
+  if (!isFinite(n) || n <= 0) return null;
+  return Math.min(1000, Math.max(1, n));
+}
+
+function paintRange() {
+  const min = Number(areaRange.min);
+  const max = Number(areaRange.max);
+  const val = Number(areaRange.value);
+  const pct = ((val - min) / (max - min)) * 100;
+  areaRange.style.setProperty('--p', pct + '%');
+}
+
+function updateCalc() {
+  const key = currentTypeKey();
+  const t = TYPES[key];
+  const area = clampArea(areaInput.value);
+
+  if (!area) {
+    resultType.textContent = `${t.label} · 평수를 입력해 주세요`;
+    resultRange.innerHTML = '—';
+    resultPerPy.textContent = '평수를 입력하면 범위가 계산됩니다';
+    resultBasisLine.textContent = t.basis;
+    resultCaseLine.textContent = t.cases;
+    lastCalc = null;
+    return;
+  }
+
+  const f = t.scale ? areaFactor(area) : 1;
+  const low = area * t.min * f;
+  const high = area * t.max * f;
+
+  resultType.textContent = `${t.label} · ${area.toLocaleString('ko-KR')}평`;
+  resultRange.innerHTML = `${fmtWon(low)} <span class="tilde">~</span> ${fmtWon(high)}`;
+  resultPerPy.textContent =
+    `평당 ${fmtMan(t.min * f)}만 ~ ${fmtMan(t.max * f)}만 원 · VAT 별도`;
+  resultBasisLine.textContent = t.basis;
+  resultCaseLine.textContent = t.cases;
+
+  lastCalc = {
+    key,
+    label: t.label,
+    area,
+    low,
+    high,
+    perPyMin: t.min * f,
+    perPyMax: t.max * f,
+  };
+
+  // 슬라이더 위치 동기화
+  const sliderVal = Math.min(Number(areaRange.max), Math.max(Number(areaRange.min), area));
+  if (Number(areaRange.value) !== sliderVal) {
+    areaRange.value = sliderVal;
+    paintRange();
+  }
+
+  // 빠른 선택 칩 활성 표시
+  $$('#areaChips .chip').forEach((c) => {
+    c.style.borderColor = Number(c.dataset.area) === area ? '#1B2A4A' : '';
+    c.style.color = Number(c.dataset.area) === area ? '#1B2A4A' : '';
+  });
+}
+
+if (areaInput && areaRange) {
+  areaInput.addEventListener('input', updateCalc);
+  areaInput.addEventListener('blur', () => {
+    const a = clampArea(areaInput.value);
+    areaInput.value = a ? a : '';
+    updateCalc();
+  });
+  areaRange.addEventListener('input', () => {
+    areaInput.value = areaRange.value;
+    paintRange();
+    updateCalc();
+  });
+  $$('input[name="ctype"]').forEach((r) => r.addEventListener('change', updateCalc));
+  $$('#areaChips .chip').forEach((c) =>
+    c.addEventListener('click', () => {
+      areaInput.value = c.dataset.area;
+      paintRange();
+      updateCalc();
+    })
+  );
+  paintRange();
+  updateCalc();
+}
+
+/* =========================================================
+   신청서
+   ========================================================= */
+const form = $('#applyForm');
+const receipt = $('#receipt');
+const receiptText = $('#receiptText');
+const receiptNote = $('#receiptNote');
+const formError = $('#formError');
+const btnMail = $('#btnMail');
+const btnDm = $('#btnDm');
+const btnCopy = $('#btnCopy');
+const btnAgain = $('#btnAgain');
+const fType = $('#fType');
+const fMemo = $('#fMemo');
+
+let lastSummary = '';
+
+function todayKR() {
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function normalizePhone(v) {
+  return String(v || '').replace(/[^0-9]/g, '');
+}
+
+function showError(msg) {
+  formError.textContent = msg;
+  formError.classList.add('is-on');
+  formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function clearError() {
+  formError.classList.remove('is-on');
+  formError.textContent = '';
+}
+
+function buildSummary(data) {
+  const lines = [
+    '[바른견적연구소 무료 견적 진단 신청]',
+    '',
+    `· 이름/별칭 : ${data.name}`,
+    `· 연락처 : ${data.phone}`,
+    `· 현장 지역 : ${data.site || '-'}`,
+    `· 공사 종류 : ${data.ctype}`,
+    `· 받은 견적 총액 : ${data.amount || '아직 받기 전'}`,
+    `· 메모 : ${data.memo || '-'}`,
+    `· 신청일 : ${todayKR()}`,
+    '',
+    '* 받으신 견적서 사진 또는 PDF를 함께 보내주세요.',
+    '  업체명·개인정보는 가리셔도 진단에 문제 없습니다.',
+  ];
+  return lines.join('\n');
+}
+
+if (form) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearError();
+
+    const data = {
+      name: $('#fName').value.trim(),
+      phone: $('#fPhone').value.trim(),
+      site: $('#fArea').value.trim(),
+      ctype: fType.value,
+      amount: $('#fAmount').value.trim(),
+      memo: fMemo.value.trim(),
+    };
+    const phoneDigits = normalizePhone(data.phone);
+    const consent = $('#fConsent').checked;
+
+    if (!data.name) return showError('이름 또는 별칭을 적어 주세요.');
+    if (phoneDigits.length < 9 || phoneDigits.length > 11)
+      return showError('연락처를 정확히 적어 주세요. (예: 010-0000-0000)');
+    if (!data.ctype) return showError('공사 종류를 선택해 주세요.');
+    if (!consent)
+      return showError('입력하신 내용의 수집·이용에 동의해 주세요. (진단 회신 목적으로만 사용합니다)');
+
+    lastSummary = buildSummary(data);
+
+    // 자동 접수(웹훅) — 주소가 설정된 경우에만 전송
+    let autoSent = false;
+    if (CONFIG.SUBMIT_WEBHOOK_URL) {
+      try {
+        const res = await fetch(CONFIG.SUBMIT_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, page: location.href, sent_at: new Date().toISOString(), source: 'bareun-landing' }),
+        });
+        autoSent = res.ok;
+      } catch (err) {
+        autoSent = false;
+      }
+    }
+
+    receiptText.textContent = lastSummary;
+
+    const subject = `[바른견적연구소] 무료 견적 진단 신청 — ${data.name} / ${data.ctype}`;
+    btnMail.href =
+      `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastSummary)}`;
+    btnDm.href = `https://ig.me/m/${CONFIG.INSTAGRAM}`;
+
+    receiptNote.innerHTML = autoSent
+      ? '자동 접수되었습니다. 받으신 견적서 사진·PDF는 메일이나 인스타 DM으로 보내주시면 바로 진단을 시작합니다. '
+        + '업체명·대표자·연락처는 가리셔도 됩니다.'
+      : '메일·DM으로 보내실 때 <b>받으신 견적서 사진이나 PDF를 함께 첨부</b>해 주세요. '
+        + '업체명·대표자·연락처는 가리셔도 진단에 문제 없습니다.';
+
+    form.classList.add('is-off');
+    receipt.classList.add('is-on');
+    receipt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+if (btnAgain) {
+  btnAgain.addEventListener('click', () => {
+    receipt.classList.remove('is-on');
+    form.classList.remove('is-off');
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+/* ---------- 복사 ---------- */
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (err) {
+    /* fallback */
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (err) {
+    return false;
+  }
+}
+
+if (btnCopy) {
+  btnCopy.addEventListener('click', async () => {
+    const ok = await copyText(lastSummary || receiptText.textContent);
+    toast(ok ? '신청 내용을 복사했습니다. 메일·DM에 붙여넣어 주세요.' : '복사가 안 됐습니다. 내용을 길게 눌러 직접 복사해 주세요.');
+  });
+}
+
+/* ---------- 토스트 ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-on'), 2600);
+}
+
+/* =========================================================
+   샘플 리포트 확대
+   ========================================================= */
+const modal = $('#sampleModal');
+const thumb = $('#sampleThumb');
+const modalClose = $('#modalClose');
+
+function openModal() {
+  if (!modal) return;
+  modal.classList.add('is-on');
+  document.body.classList.add('is-locked');
+  if (modalClose) modalClose.focus();
+}
+
+function closeModal() {
+  if (!modal) return;
+  modal.classList.remove('is-on');
+  document.body.classList.remove('is-locked');
+  if (thumb) thumb.focus();
+}
+
+if (thumb) {
+  thumb.addEventListener('click', openModal);
+  thumb.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openModal();
+    }
+  });
+}
+if (modalClose) modalClose.addEventListener('click', closeModal);
+if (modal) {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal && modal.classList.contains('is-on')) closeModal();
+});
+
+/* =========================================================
+   계산 결과 → 신청서로 전달
+   ========================================================= */
+const calcToForm = $('#calcToForm');
+if (calcToForm) {
+  calcToForm.addEventListener('click', () => {
+    if (!lastCalc) return;
+    const optMatch = Array.from(fType.options).find((o) => o.value === lastCalc.label);
+    if (optMatch && !fType.value) fType.value = lastCalc.label;
+
+    const line =
+      `[간이 계산 결과] ${lastCalc.label} ${lastCalc.area}평 → `
+      + `${fmtWon(lastCalc.low)} ~ ${fmtWon(lastCalc.high)} `
+      + `(평당 ${fmtMan(lastCalc.perPyMin)}만~${fmtMan(lastCalc.perPyMax)}만 원, VAT 별도)`;
+    if (fMemo) {
+      if (!fMemo.value.trim()) fMemo.value = line;
+      else if (!fMemo.value.includes('[간이 계산 결과]')) fMemo.value = `${line}\n${fMemo.value}`;
+    }
+  });
+}
+
+/* =========================================================
+   스크롤 등장 효과
+   ========================================================= */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+  );
+  $$('.reveal').forEach((el) => io.observe(el));
+} else {
+  $$('.reveal').forEach((el) => el.classList.add('is-in'));
+}
