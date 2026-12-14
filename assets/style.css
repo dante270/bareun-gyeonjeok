@@ -230,6 +230,10 @@ button { font: inherit; color: inherit; }
   pointer-events: none;
 }
 
+@media (max-width: 760px) {
+  .hero::after { display: none; }
+}
+
 .hero__inner { position: relative; z-index: 1; }
 
 .hero .eyebrow {
@@ -736,6 +740,17 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .calc__bars b { color: var(--white); font-weight: 700; }
+
+.calc__tip {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(212, 175, 55, .28);
+  color: rgba(255, 255, 255, .8);
+  font-size: 12px;
+  line-height: 1.65;
+}
 
 .calc__result .btn { margin-top: auto; }
 
@@ -1286,12 +1301,12 @@ body.is-locked { overflow: hidden; }
 /* ---------- 스크롤 등장 ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal {
+  html.js .reveal {
     opacity: 0;
     transform: translateY(14px);
     transition: opacity .55s ease, transform .55s ease;
   }
-  .reveal.is-in { opacity: 1; transform: none; }
+  html.js .reveal.is-in { opacity: 1; transform: none; }
 }
 
 /* ---------- 인쇄 ---------- */

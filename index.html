@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
 {
@@ -217,6 +218,7 @@
             <div class="calc__bars">
               <div id="resultBasisLine">철골·판넬·바닥 콘크리트·창호·기본 전기 포함 기준</div>
               <div id="resultCaseLine">참고 사례 — 130평 실속형 경량 창고 1억 3,000만 원</div>
+              <div class="calc__tip">제출 견적이 이 범위를 크게 넘는다면, 단가 과다나 누락 공종을 먼저 확인해야 합니다.</div>
             </div>
 
             <a class="btn btn--primary btn--block" href="#apply" id="calcToForm">이 조건으로 무료 진단 신청</a>
@@ -286,6 +288,14 @@
           <p class="form__error" id="formError" role="alert"></p>
 
           <button class="btn btn--primary btn--block" type="submit">무료 진단 신청서 만들기</button>
+          <noscript>
+            <p class="receipt__note" style="display:block">
+              지금 사용 중인 브라우저에서 스크립트가 꺼져 있어 신청서가 자동으로 만들어지지 않습니다.
+              번거롭지만 <a href="mailto:kymin8112@gmail.com" style="text-decoration:underline">kymin8112@gmail.com</a>
+              또는 인스타 <a href="https://ig.me/m/bareun_gyeonjeok" style="text-decoration:underline">@bareun_gyeonjeok</a> 로
+              이름·연락처·현장 지역·공사 종류·받은 견적 총액을 보내주세요.
+            </p>
+          </noscript>
         </form>
 
         <div class="receipt" id="receipt" aria-live="polite">
@@ -294,9 +304,9 @@
           <pre id="receiptText"></pre>
 
           <div class="receipt__actions">
-            <button class="btn btn--ghost btn--sm" type="button" id="btnCopy">📋 요약 복사</button>
-            <a class="btn btn--primary btn--sm" id="btnMail" href="mailto:kymin8112@gmail.com">✉️ 메일로 보내기</a>
-            <a class="btn btn--ghost btn--sm" id="btnDm" href="https://ig.me/m/bareun_gyeonjeok" target="_blank" rel="noopener">💬 인스타 DM</a>
+            <button class="btn btn--ghost btn--sm" type="button" id="btnCopy">요약 복사</button>
+            <a class="btn btn--primary btn--sm" id="btnMail" href="mailto:kymin8112@gmail.com">메일로 보내기</a>
+            <a class="btn btn--ghost btn--sm" id="btnDm" href="https://ig.me/m/bareun_gyeonjeok" target="_blank" rel="noopener">인스타 DM 보내기</a>
           </div>
 
           <p class="receipt__note" id="receiptNote">

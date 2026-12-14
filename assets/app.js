@@ -236,7 +236,7 @@ function clearError() {
   formError.textContent = '';
 }
 
-function buildSummary(data) {
+function buildSummary(data, withNote) {
   const lines = [
     '[바른견적연구소 무료 견적 진단 신청]',
     '',
@@ -247,10 +247,14 @@ function buildSummary(data) {
     `· 받은 견적 총액 : ${data.amount || '아직 받기 전'}`,
     `· 메모 : ${data.memo || '-'}`,
     `· 신청일 : ${todayKR()}`,
-    '',
-    '* 받으신 견적서 사진 또는 PDF를 함께 보내주세요.',
-    '  업체명·개인정보는 가리셔도 진단에 문제 없습니다.',
   ];
+  if (withNote) {
+    lines.push(
+      '',
+      '* 받으신 견적서 사진 또는 PDF를 함께 보내주세요.',
+      '  업체명·개인정보는 가리셔도 진단에 문제 없습니다.'
+    );
+  }
   return lines.join('\n');
 }
 
@@ -277,7 +281,7 @@ if (form) {
     if (!consent)
       return showError('입력하신 내용의 수집·이용에 동의해 주세요. (진단 회신 목적으로만 사용합니다)');
 
-    lastSummary = buildSummary(data);
+    lastSummary = buildSummary(data, false);
 
     // 자동 접수(웹훅) — 주소가 설정된 경우에만 전송
     let autoSent = false;
@@ -298,13 +302,14 @@ if (form) {
 
     const subject = `[바른견적연구소] 무료 견적 진단 신청 — ${data.name} / ${data.ctype}`;
     btnMail.href =
-      `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastSummary)}`;
+      `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildSummary(data, true))}`;
     btnDm.href = `https://ig.me/m/${CONFIG.INSTAGRAM}`;
 
     receiptNote.innerHTML = autoSent
       ? '자동 접수되었습니다. 받으신 견적서 사진·PDF는 메일이나 인스타 DM으로 보내주시면 바로 진단을 시작합니다. '
         + '업체명·대표자·연락처는 가리셔도 됩니다.'
-      : '메일·DM으로 보내실 때 <b>받으신 견적서 사진이나 PDF를 함께 첨부</b>해 주세요. '
+      : '메일로 보내실 때는 <b>받으신 견적서 사진이나 PDF를 함께 첨부</b>해 주세요. '
+        + '인스타 DM으로 보내실 때는 <b>[요약 복사]를 먼저 누른 뒤</b> 대화창에 붙여넣어 주세요. '
         + '업체명·대표자·연락처는 가리셔도 진단에 문제 없습니다.';
 
     form.classList.add('is-off');
