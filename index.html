@@ -198,7 +198,9 @@
               <label class="type"><input type="radio" name="ctype" value="reno"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">주거 올수리</span></label>
               <label class="type"><input type="radio" name="ctype" value="interior"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">상가·사무실 인테리어</span></label>
               <label class="type"><input type="radio" name="ctype" value="remodel"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">리모델링·대수선·증축</span></label>
-              <label class="type"><input type="radio" name="ctype" value="demolish"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">기존 건축물 해체·철거</span></label>
+              <label class="type"><input type="radio" name="ctype" value="demolish_interior"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">실내철거 (인테리어·원상복구)</span></label>
+              <label class="type"><input type="radio" name="ctype" value="demolish_small"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">멸실철거·해체신고 대상</span></label>
+              <label class="type"><input type="radio" name="ctype" value="demolish_big"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">멸실철거·해체허가 대상</span></label>
             </div>
 
             <label class="calc__label" for="areaInput">2. 연면적(평)</label>
@@ -288,7 +290,9 @@
                 <option value="리모델링·대수선·증축">리모델링·대수선·증축</option>
               </optgroup>
               <optgroup label="철거">
-                <option value="기존 건축물 해체·철거">기존 건축물 해체·철거</option>
+                <option value="실내철거 (인테리어·원상복구)">실내철거 (인테리어·원상복구)</option>
+                <option value="멸실철거·해체신고 대상">멸실철거·해체신고 대상 (소규모)</option>
+                <option value="멸실철거·해체허가 대상">멸실철거·해체허가 대상 (대규모)</option>
               </optgroup>
               <option value="기타">기타 (메모에 적어 주세요)</option>
             </select>

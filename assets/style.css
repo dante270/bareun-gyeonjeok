@@ -760,6 +760,13 @@ input[type="range"]::-moz-range-thumb {
 
 .calc__result .btn { margin-top: auto; }
 
+/* 유형이 10종으로 늘어나 왼쪽 입력란과 높이 차이가 커질 때,
+   결과 내용을 카드 안에서 세로 중앙에 놓고 버튼을 내용 바로 아래에 붙임 */
+@media (min-width: 880px) {
+  .calc__result { justify-content: center; }
+  .calc__result .btn { margin-top: 22px; }
+}
+
 .calc__result .btn--primary { box-shadow: 0 10px 24px rgba(255, 111, 15, .35); }
 
 .calc__case {
