@@ -543,18 +543,23 @@ button { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 13px 12px;
+  padding: 12px 11px;
+  min-height: 48px;
   border: 1.5px solid var(--line);
   border-radius: 12px;
   background: var(--white);
   cursor: pointer;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: -.02em;
   color: var(--navy);
-  line-height: 1.3;
+  line-height: 1.32;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
 }
+
+.type__txt { display: block; min-width: 0; }
 
 .type input {
   position: absolute;
@@ -569,6 +574,7 @@ button { font: inherit; color: inherit; }
   border: 1.5px solid #c3cad6;
   flex: none;
   position: relative;
+  margin-top: 1px;
   transition: border-color .15s ease;
 }
 

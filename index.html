@@ -189,10 +189,16 @@
           <div class="calc__form">
             <span class="calc__label" id="typeLabel">1. 공사 종류</span>
             <div class="types" role="radiogroup" aria-labelledby="typeLabel">
-              <label class="type"><input type="radio" name="ctype" value="warehouse" checked><span class="type__dot" aria-hidden="true"></span>경량철골 창고</label>
-              <label class="type"><input type="radio" name="ctype" value="factory"><span class="type__dot" aria-hidden="true"></span>철골조 공장</label>
-              <label class="type"><input type="radio" name="ctype" value="commercial"><span class="type__dot" aria-hidden="true"></span>철골조 근생(상가)</label>
-              <label class="type"><input type="radio" name="ctype" value="reno"><span class="type__dot" aria-hidden="true"></span>주거 올수리</label>
+              <label class="type"><input type="radio" name="ctype" value="warehouse" checked><span class="type__dot" aria-hidden="true"></span><span class="type__txt">경량철골 창고</span></label>
+              <label class="type"><input type="radio" name="ctype" value="factory"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">철골조 공장</span></label>
+              <label class="type"><input type="radio" name="ctype" value="commercial"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">철골조 근생(상가)</span></label>
+              <label class="type"><input type="radio" name="ctype" value="rc_commercial"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">RC조 근생·상가 신축</span></label>
+              <label class="type"><input type="radio" name="ctype" value="rc_house"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">RC조 단독·전원주택</span></label>
+              <label class="type"><input type="radio" name="ctype" value="wood_house"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">경량목구조 단독·전원주택</span></label>
+              <label class="type"><input type="radio" name="ctype" value="reno"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">주거 올수리</span></label>
+              <label class="type"><input type="radio" name="ctype" value="interior"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">상가·사무실 인테리어</span></label>
+              <label class="type"><input type="radio" name="ctype" value="remodel"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">리모델링·대수선·증축</span></label>
+              <label class="type"><input type="radio" name="ctype" value="demolish"><span class="type__dot" aria-hidden="true"></span><span class="type__txt">기존 건축물 해체·철거</span></label>
             </div>
 
             <label class="calc__label" for="areaInput">2. 연면적(평)</label>
@@ -268,10 +274,22 @@
             <label for="fType">공사 종류 <span class="req">*</span></label>
             <select id="fType" name="ctype" required>
               <option value="">선택해 주세요</option>
-              <option value="경량철골 창고">경량철골 창고</option>
-              <option value="철골조 공장">철골조 공장</option>
-              <option value="철골조 근생(상가)">철골조 근생(상가)</option>
-              <option value="주거 올수리">주거 올수리</option>
+              <optgroup label="신축">
+                <option value="경량철골 창고">경량철골 창고</option>
+                <option value="철골조 공장">철골조 공장</option>
+                <option value="철골조 근생(상가)">철골조 근생(상가)</option>
+                <option value="RC조 근생·상가 신축">RC조 근생·상가 신축</option>
+                <option value="RC조 단독·전원주택">RC조 단독·전원주택</option>
+                <option value="경량목구조 단독·전원주택">경량목구조 단독·전원주택</option>
+              </optgroup>
+              <optgroup label="인테리어·리모델링">
+                <option value="주거 올수리">주거 올수리</option>
+                <option value="상가·사무실 인테리어">상가·사무실 인테리어</option>
+                <option value="리모델링·대수선·증축">리모델링·대수선·증축</option>
+              </optgroup>
+              <optgroup label="철거">
+                <option value="기존 건축물 해체·철거">기존 건축물 해체·철거</option>
+              </optgroup>
               <option value="기타">기타 (메모에 적어 주세요)</option>
             </select>
           </div>
