@@ -431,23 +431,3 @@ if (calcToForm) {
     }
   });
 }
-
-/* =========================================================
-   스크롤 등장 효과
-   ========================================================= */
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-in');
-          io.unobserve(en.target);
-        }
-      });
-    },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-  );
-  $$('.reveal').forEach((el) => io.observe(el));
-} else {
-  $$('.reveal').forEach((el) => el.classList.add('is-in'));
-}

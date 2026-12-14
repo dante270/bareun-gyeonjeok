@@ -1298,17 +1298,6 @@ body.is-locked { overflow: hidden; }
 
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* ---------- 스크롤 등장 ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  html.js .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity .55s ease, transform .55s ease;
-  }
-  html.js .reveal.is-in { opacity: 1; transform: none; }
-}
-
 /* ---------- 인쇄 ---------- */
 
 @media print {
