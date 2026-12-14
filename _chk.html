@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>임시 레이아웃 확인용</title>
+<style>
+  body { margin: 0; background: #e9edf3; padding: 10px 12px; display: flex; gap: 14px; align-items: flex-start; font-family: sans-serif; }
+  figure { margin: 0; }
+  figcaption { font: 700 12px/1.4 sans-serif; color: #1b2a4a; margin: 0 0 6px; }
+  iframe { border: 1px solid #c3ccda; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<figure>
+  <figcaption>390px (모바일)</figcaption>
+  <iframe src="./?v=chk390#calc" width="390" height="1180" scrolling="yes"></iframe>
+</figure>
+<figure>
+  <figcaption>768px (태블릿)</figcaption>
+  <iframe src="./?v=chk768#calc" width="768" height="1180" scrolling="yes"></iframe>
+</figure>
+<script>
+  document.querySelectorAll('iframe').forEach(function (f) {
+    f.addEventListener('load', function () {
+      try {
+        var w = f.contentWindow, d = w.document, el = d.querySelector('#calc');
+        if (el) w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - 8);
+      } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
