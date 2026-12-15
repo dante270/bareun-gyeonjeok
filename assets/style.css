@@ -1231,10 +1231,12 @@ input[type="range"]::-moz-range-thumb {
   .check--wide { grid-column: 1 / -1; }
 }
 
-.check {
+/* .field label (display:block) 보다 우선하도록 .field .check 로 지정 */
+.field .check {
   display: flex;
   align-items: flex-start;
   gap: 9px;
+  margin: 0;
   padding: 12px 13px;
   border: 1.5px solid var(--line);
   border-radius: 11px;
@@ -1255,7 +1257,7 @@ input[type="range"]::-moz-range-thumb {
   flex: none;
 }
 
-.check:hover { border-color: #b9c4d6; }
+.field .check:hover { border-color: #b9c4d6; }
 
 /* .field input (width:100%) 보다 우선하도록 명시도를 한 단계 높임 */
 .field .check input {
