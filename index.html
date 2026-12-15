@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261215d">
+<link rel="stylesheet" href="assets/style.css?v=20261215e">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -61,6 +61,9 @@
       </svg>
       <span>바른견적연구소</span>
     </a>
+    <nav class="topbar__nav" aria-label="주요 메뉴">
+      <a href="standards.html">평당가 상·중·하 기준</a>
+    </nav>
     <a class="btn btn--primary btn--sm topbar__cta" href="#apply">무료 진단 신청</a>
   </div>
 </header>
@@ -367,12 +370,23 @@
               <div class="calc__tip">제출 견적이 이 범위를 크게 넘는다면, 단가 과다나 누락 공종을 먼저 확인해야 합니다.</div>
             </div>
 
-            <a class="btn btn--primary btn--block" href="#apply" id="calcToForm">이 조건으로 무료 진단 신청</a>
+            <a class="btn btn--primary btn--block" href="#apply" id="calcToForm">이 조건으로 무료 견적 진단 신청</a>
             <p class="calc__case">계산 결과는 자동으로 신청서에 담깁니다.</p>
           </div>
 
         </div>
       </div>
+
+      <a class="calc-link" href="standards.html">
+        <span class="calc-link__body">
+          <span class="calc-link__title">평당가 상·중·하 &amp; 지역별 기준 보기</span>
+          <span class="calc-link__desc">
+            공사유형 12종을 실속형·표준형·고급형으로 나눠 평당가와 자재·공법 차이를 정리했습니다.
+            수도권·부산·영남·제주·도서 권역 보정까지 한 표에 비교해 보세요.
+          </span>
+        </span>
+        <span class="calc-link__go">기준표 열기 →</span>
+      </a>
     </div>
   </section>
 
@@ -623,6 +637,7 @@
         <span>바른견적연구소</span>
       </a>
       <div class="footer__links">
+        <a href="standards.html">평당가 상·중·하 기준표</a>
         <a href="https://www.instagram.com/bareun_gyeonjeok/" target="_blank" rel="noopener">인스타그램 @bareun_gyeonjeok</a>
         <a href="mailto:kymin8112@gmail.com">kymin8112@gmail.com</a>
       </div>
@@ -645,6 +660,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/app.js?v=20261215d"></script>
+<script src="assets/app.js?v=20261215f"></script>
 </body>
 </html>

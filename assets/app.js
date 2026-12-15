@@ -549,3 +549,58 @@ if (calcToForm) {
     }
   });
 }
+
+/* =========================================================
+   기준표(standards.html)에서 넘어온 조건 반영
+   예) index.html?type=rc_house&area=150&region=busan#apply
+   ========================================================= */
+const REGION_TEXT = {
+  metro: '서울·경기·인천',
+  busan: '부산·울산·경남',
+  daegu: '대구·경북·충청',
+  honam: '호남·강원',
+  jeju: '제주·도서',
+};
+
+(function applyIncomingCondition() {
+  let qs;
+  try {
+    qs = new URLSearchParams(location.search);
+  } catch (err) {
+    return;
+  }
+  if (!qs.toString()) return;
+
+  const typeKey = qs.get('type');
+  const areaParam = Number(qs.get('area'));
+  const regionKey = qs.get('region');
+
+  // 1) 계산기 공사 종류
+  if (typeKey && TYPES[typeKey]) {
+    const radio = document.querySelector(`input[name="ctype"][value="${typeKey}"]`);
+    if (radio) radio.checked = true;
+  }
+
+  // 2) 평수
+  if (isFinite(areaParam) && areaParam > 0 && areaInput) {
+    const a = clampArea(areaParam);
+    if (a) areaInput.value = a;
+  }
+
+  // 3) 신청서 공사 종류·현장 지역 (비어 있을 때만)
+  if (typeKey && TYPES[typeKey] && fType) {
+    const label = TYPES[typeKey].label;
+    const opt = Array.from(fType.options).find((o) => o.value === label);
+    if (opt && !fType.value) fType.value = label;
+  }
+  const areaField = document.getElementById('fArea');
+  if (regionKey && REGION_TEXT[regionKey] && areaField && !areaField.value.trim()) {
+    areaField.value = REGION_TEXT[regionKey];
+  }
+
+  if (areaRange) {
+    areaRange.value = Math.min(Number(areaRange.max), Math.max(Number(areaRange.min), Number(areaInput.value) || 1));
+    paintRange();
+  }
+  updateCalc();
+})();
