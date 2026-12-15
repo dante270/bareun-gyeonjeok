@@ -274,6 +274,42 @@ const btnCopy = $('#btnCopy');
 const btnAgain = $('#btnAgain');
 const fType = $('#fType');
 const fMemo = $('#fMemo');
+const fScale = $('#fScale');
+const scaleHint = $('#scaleHint');
+const fDocsNone = $('#fDocsNone');
+
+/* 예상 공사 규모 구간 — option value 와 반드시 같아야 합니다 */
+const SCALE_SMALL = '3,000만 원 미만 (간이 계산기 참고 권장)';
+const SCALE_1 = '3,000만 원 ~ 1억 원';
+const SCALE_2 = '1억 원 ~ 3억 원';
+const SCALE_3 = '3억 원 이상';
+
+/* 선택한 보유 자료 */
+function pickedDocs() {
+  return $$('input[name="docs"]:checked').map((el) => el.value);
+}
+
+/* 3,000만 원 미만을 고르면 간이 계산기 안내를 보여줌 */
+function syncScaleHint() {
+  if (!fScale || !scaleHint) return;
+  scaleHint.hidden = fScale.value !== SCALE_SMALL;
+}
+
+if (fScale) fScale.addEventListener('change', syncScaleHint);
+
+/* '견적서·도면 모두 없음'은 나머지와 같이 고를 수 없음 */
+$$('input[name="docs"]').forEach((box) => {
+  box.addEventListener('change', () => {
+    if (!box.checked) return;
+    if (box === fDocsNone) {
+      $$('input[name="docs"]').forEach((other) => {
+        if (other !== fDocsNone) other.checked = false;
+      });
+    } else if (fDocsNone) {
+      fDocsNone.checked = false;
+    }
+  });
+});
 
 let lastSummary = '';
 
@@ -308,6 +344,8 @@ function buildSummary(data, withNote) {
     `· 연락처 : ${data.phone}`,
     `· 현장 지역 : ${data.site || '-'}`,
     `· 공사 종류 : ${data.ctype}`,
+    `· 예상 공사 규모 : ${data.scale || '-'}`,
+    `· 보유 자료 : ${data.docs && data.docs.length ? data.docs.join(' / ') : '-'}`,
     `· 받은 견적 총액 : ${data.amount || '아직 받기 전'}`,
     `· 메모 : ${data.memo || '-'}`,
     `· 신청일 : ${todayKR()}`,
@@ -332,6 +370,8 @@ if (form) {
       phone: $('#fPhone').value.trim(),
       site: $('#fArea').value.trim(),
       ctype: fType.value,
+      scale: fScale ? fScale.value : '',
+      docs: pickedDocs(),
       amount: $('#fAmount').value.trim(),
       memo: fMemo.value.trim(),
     };
@@ -342,6 +382,9 @@ if (form) {
     if (phoneDigits.length < 9 || phoneDigits.length > 11)
       return showError('연락처를 정확히 적어 주세요. (예: 010-0000-0000)');
     if (!data.ctype) return showError('공사 종류를 선택해 주세요.');
+    if (!data.scale) return showError('예상 공사 규모를 선택해 주세요. (3,000만 원 미만은 간이 계산기로 먼저 가늠해 보세요)');
+    if (!data.docs.length)
+      return showError('보유 자료를 하나 이상 선택해 주세요. 견적서·도면이 모두 없으시면 마지막 항목을 골라 주세요.');
     if (!consent)
       return showError('입력하신 내용의 수집·이용에 동의해 주세요. (진단 회신 목적으로만 사용합니다)');
 
@@ -484,6 +527,17 @@ if (calcToForm) {
     if (!lastCalc) return;
     const optMatch = Array.from(fType.options).find((o) => o.value === lastCalc.label);
     if (optMatch && !fType.value) fType.value = lastCalc.label;
+
+    // 계산 결과를 예상 공사 규모 구간으로도 넘겨 줌
+    if (fScale) {
+      const mid = (lastCalc.low + lastCalc.high) / 2;
+      fScale.value =
+        mid < 3e7 ? SCALE_SMALL
+        : mid < 1e8 ? SCALE_1
+        : mid < 3e8 ? SCALE_2
+        : SCALE_3;
+      syncScaleHint();
+    }
 
     const line =
       `[간이 계산 결과] ${lastCalc.label} ${lastCalc.area}평 → `
