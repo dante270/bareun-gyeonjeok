@@ -11,8 +11,10 @@
   var q = new URLSearchParams(location.search);
   var h = parseInt(q.get('h') || '844', 10);
   var s = q.get('s') || '';
+  var off = parseInt(q.get('off') || '0', 10);
   var f = document.getElementById('f');
   f.style.height = h + 'px';
+  if (off) document.getElementById('wrap').style.marginTop = (-off) + 'px';
   f.src = 'https://dante270.github.io/bareun-gyeonjeok/' + (s ? '#' + s : '');
 </script>
 </body></html>
