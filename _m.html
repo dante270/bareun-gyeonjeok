@@ -15,6 +15,7 @@
   var f = document.getElementById('f');
   f.style.height = h + 'px';
   if (off) document.getElementById('wrap').style.marginTop = (-off) + 'px';
-  f.src = 'https://dante270.github.io/bareun-gyeonjeok/' + (s ? '#' + s : '');
+  var v = q.get('v') || '';
+  f.src = 'https://dante270.github.io/bareun-gyeonjeok/' + (v ? '?v=' + v : '') + (s ? '#' + s : '');
 </script>
 </body></html>
