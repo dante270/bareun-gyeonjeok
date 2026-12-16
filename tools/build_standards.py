@@ -11,8 +11,8 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "standards.html"
-V_CSS = "20261216g"
-V_JS = "20261216b"
+V_CSS = "20261216h"
+V_JS = "20261216c"
 
 # ---------------------------------------------------------------- 지역 보정
 REGIONS = [
@@ -965,7 +965,9 @@ def build_doc() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>평당가 상·중·하 · 지역별 기준표 | 바른건축견적연구소</title>
 <meta name="description" content="공사유형 12종의 평당가를 하(실속형)·중(표준형)·상(고급형) 3단계로 나누고, 등급을 가르는 자재·공법 차이와 권역별 보정률(수도권 +5~10%, 제주·도서 +15~25%)을 함께 정리한 참고 기준표입니다.">
-<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FAF8F5">
 <link rel="canonical" href="https://bareungyeonjeok.co.kr/standards.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 

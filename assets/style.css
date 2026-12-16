@@ -4,6 +4,9 @@
    ========================================================= */
 
 :root {
+  /* 브라우저·웹뷰 강제 다크모드(Auto Dark) 반전 방지 — 이 문서는 라이트 전용 */
+  color-scheme: light only;
+
   /* Surface — 웜 아이보리 · 화이트 · 샌드 */
   --bg: #ffffff;
   --bg-soft: #FAF8F5;
@@ -54,15 +57,22 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* 다크모드에서도 배경이 뒤집히지 않도록 html·body 모두 명시적으로 칠한다 */
+  color-scheme: light only;
+  background-color: #FAF8F5;
+}
 
 body {
   margin: 0;
+  color-scheme: light only;
+  background-color: #FAF8F5;
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   color: var(--ink);
-  background: var(--bg);
   line-height: 1.65;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -122,7 +132,7 @@ button { font: inherit; color: inherit; }
   flex: none;
 }
 
-.section { padding: 68px 0; }
+.section { padding: 68px 0; background: var(--bg); }
 
 @media (min-width: 900px) {
   .section { padding: 104px 0; }
