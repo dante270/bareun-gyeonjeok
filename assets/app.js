@@ -73,7 +73,7 @@ const REQUEST_STATUS = {
 const TYPES = {
   warehouse: {
     label: '경량철골 창고',
-    min: 2_600_000,
+    min: 2_300_000,
     max: 3_700_000,
     scale: true,
     basis: '철골·판넬·바닥 콘크리트·창호·기본 전기 포함 기준',
@@ -81,7 +81,7 @@ const TYPES = {
   },
   factory: {
     label: '철골조 공장',
-    min: 3_100_000,
+    min: 2_700_000,
     max: 4_300_000,
     scale: true,
     basis: 'H빔 골조·판넬·바닥·창호·소방 포함 기준 (내화도장은 면적·층수 요건에 따라 포함/별도)',
