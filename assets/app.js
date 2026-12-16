@@ -231,8 +231,11 @@ function updateCalc() {
 
   // 빠른 선택 칩 활성 표시
   $$('#areaChips .chip').forEach((c) => {
-    c.style.borderColor = Number(c.dataset.area) === area ? '#1B2A4A' : '';
-    c.style.color = Number(c.dataset.area) === area ? '#1B2A4A' : '';
+    const on = Number(c.dataset.area) === area;
+    c.classList.toggle('is-on', on);
+    c.style.borderColor = on ? '#2563EB' : '';
+    c.style.color = on ? '#1D4ED8' : '';
+    c.style.background = on ? 'rgba(37, 99, 235, .07)' : '';
   });
 }
 

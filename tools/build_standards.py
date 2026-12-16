@@ -11,7 +11,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "standards.html"
-V_CSS = "20261215e"
+V_CSS = "20261216a"
 V_JS = "20261215f"
 
 # ---------------------------------------------------------------- 지역 보정
@@ -887,7 +887,7 @@ def build_photos() -> str:
 
 def build_notes() -> str:
     return """  <!-- ============ 5. 이 표를 읽는 법 ============ -->
-  <section class="section section--navy" id="howto">
+  <section class="section section--soft" id="howto">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">6. 이 표를 읽는 법</p>
@@ -931,7 +931,7 @@ def build_notes() -> str:
         </p>
       </div>
 
-      <div class="faq faq--navy">
+      <div class="faq">
         <details>
           <summary>하·중·상 중 어디를 기준으로 봐야 하나요?</summary>
           <p>처음 견적을 받았다면 <b>중(표준형)</b>을 기준으로 보세요. 중보다 낮으면 빠진 공종이 있는지, 중보다 높으면 사양이 올라간 부분이 있는지 확인하면 됩니다. 예산이 정해져 있다면 하 등급에서 무엇을 포기하고 무엇을 남길지 정하는 편이 현실적입니다.</p>
@@ -966,7 +966,7 @@ def build_doc() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>평당가 상·중·하 · 지역별 기준표 | 바른견적연구소</title>
 <meta name="description" content="공사유형 12종의 평당가를 하(실속형)·중(표준형)·상(고급형) 3단계로 나누고, 등급을 가르는 자재·공법 차이와 권역별 보정률(수도권 +5~10%, 제주·도서 +15~25%)을 함께 정리한 참고 기준표입니다.">
-<meta name="theme-color" content="#1B2A4A">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://bareungyeonjeok.co.kr/standards.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
@@ -1022,8 +1022,10 @@ def build_doc() -> str:
       <span>바른견적연구소</span>
     </a>
     <nav class="topbar__nav" aria-label="주요 메뉴">
+      <a href="index.html#cases">검증 사례</a>
       <a href="index.html#calc">적정가 계산기</a>
-      <a href="index.html#apply">무료 진단</a>
+      <a href="standards.html" class="is-current" aria-current="page">평단가 기준표</a>
+      <a href="index.html#faq">자주 묻는 질문</a>
     </nav>
     <a class="btn btn--primary btn--sm topbar__cta" href="index.html#apply">무료 진단 신청</a>
   </div>
