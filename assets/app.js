@@ -13,8 +13,56 @@
    --------------------------------------------------------- */
 const CONFIG = {
   SUBMIT_WEBHOOK_URL: '', // 예) 'https://script.google.com/macros/s/.../exec'
+  // 최근 접수·검토 현황을 구글 시트 등에서 JSON(배열)으로 받아올 주소.
+  // 비워 두면 아래 RECENT_REQUESTS에 직접 적은 '실제 확인 건'만 표시합니다.
+  RECENT_REQUESTS_URL: '',
   CONTACT_EMAIL: 'bareun.gyeonjeok@gmail.com',
   INSTAGRAM: 'bareun_gyeonjeok',
+};
+
+/* ---------------------------------------------------------
+   최근 접수 · 검토 현황 (허위 실시간 데이터 금지)
+   - 실제로 접수·확인했거나 검토·대조한 익명 건만 적습니다.
+     (상호·지번·실명 제외, 지역은 시·도(구) 단위까지만)
+   - status: 'done'(검토 완료) · 'checking'(단가 대조중) · 'received'(접수 확인)
+   - 추후 구글 시트 웹훅을 연결할 때는 CONFIG.RECENT_REQUESTS_URL 에 JSON 배열 주소를 넣으면
+     같은 형식의 항목으로 이 목록이 자동으로 바뀝니다.
+   --------------------------------------------------------- */
+const RECENT_REQUESTS = [
+  {
+    status: 'checking',
+    place: '부산 도심 · 근생 지붕·외장 공사',
+    summary:
+      '단종된 자재의 동등 이상 대체 자재를 찾고, 대체안별 발주 단가가 현 시세에 맞는지 <em>단가 대조 중</em>입니다.',
+    tags: ['자재 대안', '단가 대조'],
+  },
+  {
+    status: 'done',
+    place: '부산 사상구 · 공장 신축',
+    summary:
+      '내역서 2부 상호 대조 — H빔 자재·가공 단가를 12월 유통 시세(원/kg)와 대조하고, 처마홈통 단가 <em>약 2.5배</em> 차이를 확인해 항목별 조정안을 정리했습니다.',
+    tags: ['단가 대조', '시세 대조'],
+  },
+  {
+    status: 'done',
+    place: '경북 경주 · 근린생활시설 신축',
+    summary:
+      '내역서 1부 대조 — 잡석지정·다짐 항목 단가가 통상의 <em>약 10분의 1</em>로 기재된 것을 찾아 약 254만 원 과소 계상으로 정리하고, 누락 공종을 함께 표시했습니다.',
+    tags: ['단가 오기', '누락 공종'],
+  },
+  {
+    status: 'done',
+    place: '130평 · 특수창고·사육시설 신축',
+    summary:
+      '공법·예산 최적화 — 일반 H빔 대신 아연각관·파이프 트러스 경량골조로 바꿔 예산 1억 3,000만 원(VAT 별도) 개산 견적을 확정했습니다.',
+    tags: ['공법 최적화', '예산 맞춤'],
+  },
+];
+
+const REQUEST_STATUS = {
+  done: '검토 완료',
+  checking: '단가 대조중',
+  received: '접수 확인',
 };
 
 /* ---------------------------------------------------------
@@ -229,13 +277,10 @@ function updateCalc() {
     paintRange();
   }
 
-  // 빠른 선택 칩 활성 표시
+  // 빠른 선택 칩 활성 표시 (색은 style.css의 .chip.is-on)
   $$('#areaChips .chip').forEach((c) => {
     const on = Number(c.dataset.area) === area;
     c.classList.toggle('is-on', on);
-    c.style.borderColor = on ? '#2563EB' : '';
-    c.style.color = on ? '#1D4ED8' : '';
-    c.style.background = on ? 'rgba(37, 99, 235, .07)' : '';
   });
 }
 
@@ -607,3 +652,69 @@ const REGION_TEXT = {
   }
   updateCalc();
 })();
+
+/* =========================================================
+   최근 접수 · 검토 현황 렌더링
+   - RECENT_REQUESTS 배열을 그대로 그립니다. (허위 데이터 금지)
+   - fromFeed=true 인 항목(외부 JSON)은 HTML을 해석하지 않고 텍스트로만 넣습니다.
+   ========================================================= */
+function renderRecentRequests(list, fromFeed) {
+  const host = document.getElementById('recentRequests');
+  if (!host) return;
+  host.innerHTML = '';
+  (list || []).forEach((raw) => {
+    if (!raw) return;
+    const status = REQUEST_STATUS[raw.status] ? raw.status : 'received';
+
+    const li = document.createElement('li');
+    li.className = 'rq';
+
+    const top = document.createElement('div');
+    top.className = 'rq__top';
+
+    const badge = document.createElement('span');
+    badge.className = `rq__status rq__status--${status}`;
+    badge.textContent = raw.statusLabel || REQUEST_STATUS[status];
+    top.appendChild(badge);
+
+    const tagsWrap = document.createElement('span');
+    tagsWrap.className = 'rq__tags';
+    (Array.isArray(raw.tags) ? raw.tags : []).forEach((t) => {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = t;
+      tagsWrap.appendChild(tag);
+    });
+    top.appendChild(tagsWrap);
+
+    const body = document.createElement('div');
+    body.className = 'rq__body';
+
+    const place = document.createElement('p');
+    place.className = 'rq__place';
+    place.textContent = raw.place || '';
+    body.appendChild(place);
+
+    const desc = document.createElement('p');
+    desc.className = 'rq__desc';
+    if (fromFeed) desc.textContent = raw.summary || '';
+    else desc.innerHTML = raw.summary || '';
+    body.appendChild(desc);
+
+    li.appendChild(top);
+    li.appendChild(body);
+    host.appendChild(li);
+  });
+}
+
+renderRecentRequests(RECENT_REQUESTS, false);
+
+/* 구글 시트 등 외부 JSON 주소가 설정되면 그 목록으로 갱신 (실패 시 수기 목록 유지) */
+if (CONFIG.RECENT_REQUESTS_URL) {
+  fetch(CONFIG.RECENT_REQUESTS_URL)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('feed ' + r.status))))
+    .then((rows) => {
+      if (Array.isArray(rows) && rows.length) renderRecentRequests(rows, true);
+    })
+    .catch(() => {});
+}

@@ -24,7 +24,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261216a">
+<link rel="stylesheet" href="assets/style.css?v=20261216c">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -62,6 +62,7 @@
       <span>바른견적연구소</span>
     </a>
     <nav class="topbar__nav" aria-label="주요 메뉴">
+      <a href="#requests">접수 현황</a>
       <a href="#cases">검증 사례</a>
       <a href="#calc">적정가 계산기</a>
       <a href="standards.html">평단가 기준표</a>
@@ -185,7 +186,7 @@
   </section>
 
   <!-- ============ 3대 체크 포인트 ============ -->
-  <section class="section" id="check">
+  <section class="section section--soft" id="check">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">견적서에서 실제로 새는 돈</p>
@@ -245,6 +246,41 @@
           </ul>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 최근 접수 · 검토 현황 ============ -->
+  <section class="section" id="requests">
+    <div class="wrap">
+      <div class="board">
+        <div class="board__head">
+          <div class="board__intro">
+            <p class="eyebrow">최근 접수 · 검토 현황</p>
+            <h2>지금 맡겨진 견적서는<br>이렇게 검토하고 있습니다</h2>
+            <p>실제로 접수·확인한 익명 건만 올립니다. 상호·지번·실명은 가리고, 지역은 시·도(구) 단위까지만 적습니다.</p>
+          </div>
+          <p class="board__note">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 13.6 4.3v3.8c0 3.1-2.1 5.3-5.6 6.4-3.5-1.1-5.6-3.3-5.6-6.4V4.3L8 2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.7 8.2 7.4 9.9 10.4 6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            상호·지번 비공개 · 실제 접수·검토 건 기준
+          </p>
+        </div>
+
+        <ol class="req-list" id="recentRequests" aria-label="최근 견적 검증 접수·검토 현황"></ol>
+        <noscript>
+          <p class="board__basis" style="padding:0 34px 18px">최근 접수·검토 현황 목록은 자바스크립트가 켜진 환경에서 표시됩니다.</p>
+        </noscript>
+
+        <div class="board__foot">
+          <div>
+            <b>내 견적서도 같은 기준으로 확인해 보세요.</b>
+            <span>견적서 1부면 충분 · 업체명 가림 가능 · 1차 진단 0원</span>
+          </div>
+          <a class="btn btn--primary" href="#apply">내 견적서도 무료 1차 진단 받기</a>
+        </div>
+      </div>
+      <p class="board__basis">
+        ※ 목록은 2026-12-16 기준으로 확인된 건입니다. 상호·지번·실명은 가린 익명 사례이며, 새 접수 건이 확인되면 순서대로 반영합니다. 신청서 자동 접수(구글 시트)를 연결하면 새 접수 건이 이 목록에 바로 반영됩니다.
+      </p>
     </div>
   </section>
 
@@ -748,6 +784,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/app.js?v=20261216b"></script>
+<script src="assets/app.js?v=20261216d"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "standards.html"
-V_CSS = "20261216a"
+V_CSS = "20261216c"
 V_JS = "20261215f"
 
 # ---------------------------------------------------------------- 지역 보정
@@ -997,7 +997,7 @@ def build_doc() -> str:
   "publisher": {{ "@type": "Organization", "name": "바른견적연구소" }},
   "mainEntityOfPage": "https://bareungyeonjeok.co.kr/standards.html",
   "datePublished": "2026-12-15",
-  "dateModified": "2026-12-15"
+  "dateModified": "2026-12-16"
 }}
 </script>
 </head>
@@ -1022,6 +1022,7 @@ def build_doc() -> str:
       <span>바른견적연구소</span>
     </a>
     <nav class="topbar__nav" aria-label="주요 메뉴">
+      <a href="index.html#requests">접수 현황</a>
       <a href="index.html#cases">검증 사례</a>
       <a href="index.html#calc">적정가 계산기</a>
       <a href="standards.html" class="is-current" aria-current="page">평단가 기준표</a>

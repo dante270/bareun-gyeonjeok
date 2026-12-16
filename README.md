@@ -14,12 +14,13 @@
 
 1. 히어로 — "시공사 견적서, 도장 찍기 전에 딱 1번만 팩트체크 받으세요" + 추가공사비 차단 메시지
 2. 3대 체크 포인트 — 과다 청구 단가 / 공사 중 추가금 위험(누락 공종) / 계약서 독소조항
-3. 최근 견적 검토 사례 · 진행 현황 — 익명 실사례 4건(검토 완료 3 · 진행 중 1)
-4. 검토 주체 — 시공·적산·공무·분쟁 검토 실무 근거
-5. 샘플 리포트 미리보기 — `assets/sample-report.png` 클릭 시 확대 모달
-6. 30초 간이 적정가 계산기 — 12종 공사유형 × 평수, 계산기 아래에 기준표 안내 링크
-7. 무료 견적 진단 신청 폼 — 예상 공사 규모·보유 자료 필터 → 요약 복사 · 메일(mailto) · 인스타 DM
-8. 진행 절차 · FAQ · 최종 CTA · 푸터
+3. 최근 접수 · 검토 현황 — 실제 확인·검토한 익명 건을 상태 배지(`검토 완료` / `단가 대조중` / `접수 확인`)와 함께 보여주는 보드. `assets/app.js`의 `RECENT_REQUESTS` 배열을 렌더링(가짜 실시간 데이터 금지)
+4. 최근 견적 검토 사례 · 진행 현황 — 익명 실사례 4건(검토 완료 3 · 진행 중 1)
+5. 검토 주체 — 시공·적산·공무·분쟁 검토 실무 근거
+6. 샘플 리포트 미리보기 — `assets/sample-report.png` 클릭 시 확대 모달
+7. 30초 간이 적정가 계산기 — 12종 공사유형 × 평수, 계산기 아래에 기준표 안내 링크
+8. 무료 견적 진단 신청 폼 — 예상 공사 규모·보유 자료 필터 → 요약 복사 · 메일(mailto) · 인스타 DM
+9. 진행 절차 · FAQ · 최종 CTA · 푸터
 
 ### 2. `standards.html` — 평단가 상·중·하 · 지역별 기준표
 
@@ -41,6 +42,7 @@
 | 평당 개산 단가(메인 계산기), 참고 사례 문구 | `assets/app.js` 상단 `TYPES` |
 | 기준표의 유형별 하·중·상 단가, 지역 보정률, 스펙 표 내용 | `tools/build_standards.py` 상단 `REGIONS` · `GROUPS` · `SPEC_CASES` → `python3 tools/build_standards.py` |
 | 자동 접수(웹훅) 주소 | `assets/app.js` 상단 `CONFIG.SUBMIT_WEBHOOK_URL` |
+| 최근 접수·검토 현황 목록 | `assets/app.js` 상단 `RECENT_REQUESTS` (실제 확인 건만 수기 입력) / 구글 시트 JSON 주소는 `CONFIG.RECENT_REQUESTS_URL` |
 | 받는 메일 주소·인스타 핸들 | `assets/app.js` `CONFIG` + `index.html`의 `mailto:` 링크 |
 | 신청 폼 항목 | `index.html` `#applyForm` |
 | 디자인 색·간격 | `assets/style.css` 맨 위 `:root` |
@@ -65,6 +67,12 @@
 
 비워 두면 전송하지 않고, 화면의 `요약 복사 · 메일로 보내기 · 인스타 DM`만 동작합니다.
 
+### 최근 접수 · 검토 현황 목록
+
+`index.html`의 `#requests` 보드는 `assets/app.js` 상단 `RECENT_REQUESTS` 배열로 그립니다.
+항목 형식은 `{ status: 'done' | 'checking' | 'received', place, summary, tags }`이며, **실제로 확인·검토한 건만** 적습니다(상호·지번·실명 제외).
+`CONFIG.RECENT_REQUESTS_URL`에 JSON 배열을 돌려주는 주소(Google Apps Script 웹앱 등)를 넣으면 그 목록으로 자동으로 바뀌고, 실패하면 수기 목록을 그대로 유지합니다.
+
 ### 두 페이지 사이 조건 전달
 
 기준표의 "이 조건으로 무료 견적 진단 신청" 버튼은 조건을 쿼리로 넘깁니다.
@@ -77,7 +85,7 @@ index.html?type=rc_house&area=150&region=busan#apply
 
 ### 캐시 무효화
 
-`style.css` / `app.js` / `standards.js`를 고치면 두 HTML의 `?v=` 값을 함께 올립니다. (현재 style `20261215e` / app `20261216a` / standards `20261215f`)
+`style.css` / `app.js` / `standards.js`를 고치면 두 HTML의 `?v=` 값을 함께 올립니다. (현재 style `20261216c` / app `20261216d` / standards `20261215f`)
 
 ## 문의 채널
 
