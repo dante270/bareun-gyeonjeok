@@ -3,7 +3,7 @@
 건축주가 받은 시공사 견적서를 무료로 진단해 주는 서비스의 정적 사이트입니다.
 서버·DB가 필요 없고, GitHub Pages에 그대로 올라갑니다.
 
-- 배포 주소: https://dante270.github.io/bareun-gyeonjeok/
+- 배포 주소: https://bareungyeonjeok.co.kr/
 - 메인(견적 진단): `index.html`
 - 기준표(평당가 상·중·하·지역): `standards.html`
 - 구성: 두 페이지 + `assets/` (style.css, app.js, standards.js, 이미지)
@@ -57,7 +57,7 @@
 {
   "name": "...", "phone": "...", "site": "...",
   "ctype": "...", "scale": "1억 원 ~ 3억 원", "docs": ["시공사 견적서 보유"], "amount": "...", "memo": "...",
-  "page": "https://dante270.github.io/bareun-gyeonjeok/",
+  "page": "https://bareungyeonjeok.co.kr/",
   "sent_at": "2026-12-15T02:00:00.000Z",
   "source": "bareun-landing"
 }
@@ -77,9 +77,9 @@ index.html?type=rc_house&area=150&region=busan#apply
 
 ### 캐시 무효화
 
-`style.css` / `app.js` / `standards.js`를 고치면 두 HTML의 `?v=` 값을 함께 올립니다. (현재 `20261215e` / `20261215f`)
+`style.css` / `app.js` / `standards.js`를 고치면 두 HTML의 `?v=` 값을 함께 올립니다. (현재 style `20261215e` / app `20261216a` / standards `20261215f`)
 
 ## 문의 채널
 
 이 사이트는 브랜드명 `바른견적연구소`, 인스타 `@bareun_gyeonjeok`,
-메일 `kymin8112@gmail.com` 외의 정보를 노출하지 않습니다(중립성 유지).
+메일 `bareun.gyeonjeok@gmail.com` 외의 정보를 노출하지 않습니다(중립성 유지).

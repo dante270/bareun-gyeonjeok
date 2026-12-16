@@ -64,7 +64,7 @@ d.rectangle([0, 540, W, H], fill=(15, 24, 44))
 f_bar = ImageFont.truetype(FM, 24)
 d.text((92, 570), "과다 청구 단가  ·  누락 공종 추가금  ·  계약서 독소조항", font=f_bar, fill=GOLD)
 f_url = ImageFont.truetype(FR, 22)
-url = "dante270.github.io/bareun-gyeonjeok"
+url = "bareungyeonjeok.co.kr"
 d.text((W - 92 - d.textlength(url, font=f_url), 572), url, font=f_url, fill=(150, 162, 184))
 
 img.save("/workspace/work/bareun-landing/assets/og.png", optimize=True)

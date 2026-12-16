@@ -13,7 +13,7 @@
    --------------------------------------------------------- */
 const CONFIG = {
   SUBMIT_WEBHOOK_URL: '', // 예) 'https://script.google.com/macros/s/.../exec'
-  CONTACT_EMAIL: 'kymin8112@gmail.com',
+  CONTACT_EMAIL: 'bareun.gyeonjeok@gmail.com',
   INSTAGRAM: 'bareun_gyeonjeok',
 };
 
