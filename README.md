@@ -1,4 +1,4 @@
-# 바른견적연구소 랜딩페이지
+# 바른건축견적연구소 랜딩페이지
 
 건축주가 받은 시공사 견적서를 무료로 진단해 주는 서비스의 정적 사이트입니다.
 서버·DB가 필요 없고, GitHub Pages에 그대로 올라갑니다.
@@ -85,9 +85,9 @@ index.html?type=rc_house&area=150&region=busan#apply
 
 ### 캐시 무효화
 
-`style.css` / `app.js` / `standards.js`를 고치면 두 HTML의 `?v=` 값을 함께 올립니다. (현재 style `20261216c` / app `20261216d` / standards `20261215f`)
+`style.css` / `app.js` / `standards.js`를 고치면 두 HTML의 `?v=` 값을 함께 올립니다. (현재 style `20261216g` / app `20261216g` / standards `20261216b`)
 
 ## 문의 채널
 
-이 사이트는 브랜드명 `바른견적연구소`, 인스타 `@bareun_gyeonjeok`,
+이 사이트는 브랜드명 `바른건축견적연구소`, 인스타 `@bareun_gyeonjeok`,
 메일 `bareun.gyeonjeok@gmail.com` 외의 정보를 노출하지 않습니다(중립성 유지).

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""바른견적연구소 랜딩페이지 OG 이미지(1200x630) 생성."""
+"""바른건축견적연구소 랜딩페이지 OG 이미지(1200x630) 생성."""
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 
@@ -44,7 +44,7 @@ def mark(cx, cy, h_px):
 # 브랜드 헤더
 mark(96, 96, 58)
 f_brand = ImageFont.truetype(FB, 34)
-d.text((136, 74), "바른견적연구소", font=f_brand, fill=WHITE)
+d.text((136, 74), "바른건축견적연구소", font=f_brand, fill=WHITE)
 f_tag = ImageFont.truetype(FR, 21)
 d.text((137, 118), "건축주 편에서 보는 견적 검증", font=f_tag, fill=MUTED)
 

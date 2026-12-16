@@ -1,5 +1,5 @@
 /* =========================================================
-   바른견적연구소 랜딩페이지 — app.js
+   바른건축견적연구소 랜딩페이지 — app.js
    계산기 · 신청서 · 샘플 확대 · 복사/메일/DM
    ========================================================= */
 
@@ -386,7 +386,7 @@ function clearError() {
 
 function buildSummary(data, withNote) {
   const lines = [
-    '[바른견적연구소 무료 견적 진단 신청]',
+    '[바른건축견적연구소 무료 견적 진단 신청]',
     '',
     `· 이름/별칭 : ${data.name}`,
     `· 연락처 : ${data.phone}`,
@@ -455,7 +455,7 @@ if (form) {
 
     receiptText.textContent = lastSummary;
 
-    const subject = `[바른견적연구소] 무료 견적 진단 신청 — ${data.name} / ${data.ctype}`;
+    const subject = `[바른건축견적연구소] 무료 견적 진단 신청 — ${data.name} / ${data.ctype}`;
     btnMail.href =
       `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildSummary(data, true))}`;
     btnDm.href = `https://ig.me/m/${CONFIG.INSTAGRAM}`;
