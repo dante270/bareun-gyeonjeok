@@ -460,7 +460,9 @@ if (form) {
 
     receiptText.textContent = lastSummary;
     const lead = receipt.querySelector('.lead');
-    if (lead) lead.textContent = autoSent ? '신청 내용이 접수됐습니다.' : '아직 전송되지 않았습니다. 신청 내용과 자료를 이메일이나 인스타 DM으로 보내 주세요. 복사만으로는 접수되지 않습니다.';
+    if (lead) lead.textContent = autoSent
+      ? '신청 내용이 접수됐습니다. 이제 카카오톡으로 견적서를 보내 주세요.'
+      : '신청서가 아직 전송되지 않았습니다. 아래 카톡 버튼으로 견적서와 함께 보내 주세요.';
 
     const subject = `[바른건축견적연구소] ${data.service} — ${data.name} / ${data.ctype}`;
     btnMail.href =
@@ -468,10 +470,12 @@ if (form) {
     btnDm.href = `https://ig.me/m/${CONFIG.INSTAGRAM}`;
 
     receiptNote.innerHTML = autoSent
-      ? '자동 접수되었습니다. 받으신 견적서 사진·PDF는 메일이나 인스타 DM으로 보내주시면 바로 진단을 시작합니다. '
+      ? '<b>신청 내용은 접수되었습니다.</b> 받으신 견적서 사진·PDF를 카카오톡 채널 대화창에 보내주시면 바로 진단을 시작합니다. '
+        + '메일(<a href="mailto:bareun.gyeonjeok@gmail.com">bareun.gyeonjeok@gmail.com</a>)로 보내셔도 됩니다. '
         + '업체명·대표자·연락처는 가리셔도 됩니다.'
-      : '메일로 보내실 때는 <b>받으신 견적서 사진이나 PDF를 함께 첨부</b>해 주세요. '
-        + '인스타 DM으로 보내실 때는 <b>[요약 복사]를 먼저 누른 뒤</b> 대화창에 붙여넣어 주세요. '
+      : '<b>[카톡으로 견적서 보내기]</b>를 눌러 채널 대화창에 <b>받으신 견적서 사진이나 PDF</b>를 보내 주세요. '
+        + '[요약 복사]한 신청 내용을 함께 붙여넣으면 더 빠릅니다. '
+        + '메일로 보내실 때는 <a href="mailto:bareun.gyeonjeok@gmail.com">bareun.gyeonjeok@gmail.com</a> 로 보내 주세요. '
         + '업체명·대표자·연락처는 가리셔도 진단에 문제 없습니다.';
 
     form.classList.add('is-off');
@@ -518,7 +522,16 @@ async function copyText(text) {
 if (btnCopy) {
   btnCopy.addEventListener('click', async () => {
     const ok = await copyText(lastSummary || receiptText.textContent);
-    toast(ok ? '신청 내용을 복사했습니다. 메일·DM에 붙여넣어 주세요.' : '복사가 안 됐습니다. 내용을 길게 눌러 직접 복사해 주세요.');
+    toast(ok ? '신청 내용을 복사했습니다. 카톡·메일에 붙여넣어 주세요.' : '복사가 안 됐습니다. 내용을 길게 눌러 직접 복사해 주세요.');
+  });
+}
+
+/* 카톡으로 보내기 — 누르면 신청 요약을 먼저 복사해 두어 대화창에 붙여넣기만 하면 되게 */
+const btnKakao = $('#btnKakao');
+if (btnKakao) {
+  btnKakao.addEventListener('click', async () => {
+    const ok = await copyText(lastSummary || receiptText.textContent);
+    if (ok) toast('신청 내용을 복사했습니다. 카톡 대화창에 붙여넣어 주세요.');
   });
 }
 

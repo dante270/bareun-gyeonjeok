@@ -3852,6 +3852,13 @@ body,
   background-image: linear-gradient(180deg, #FEF7E8 0%, #FEF7E8 100%) !important;
 }
 
+/* 3-1) 카카오 옐로 면 */
+.btn--kakao,
+.kakao-float {
+  background-color: #FEE500 !important;
+  background-image: linear-gradient(180deg, #FEE500 0%, #FEE500 100%) !important;
+}
+
 /* 4) 회색 톤 면 */
 .report-card__tag,
 .compare__tag,
@@ -3927,3 +3934,90 @@ body,
 .legal-table td b { color: #9A671F; }
 .legal-foot { margin: 26px 0 60px; font-size: 14px; line-height: 1.8; color: #4B5563; }
 .legal-foot a { color: #9A671F; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+/* =========================================================
+   카카오톡 채널 상담 — 플로팅 버튼 · 카톡 버튼 · 푸터 링크 (2026-12-17)
+   카카오 옐로(#FEE500)는 포인트로만, 글자는 차콜(#1E242B)로 눌러
+   웜 아이보리·골드 톤과 부딪히지 않게 했다.
+   ========================================================= */
+
+/* 카톡 버튼 (신청 완료 영역의 주 동선) */
+.btn--kakao {
+  background-color: #FEE500;
+  background-image: linear-gradient(180deg, #FEE500 0%, #FEE500 100%);
+  color: #1E242B;
+  border-color: #E3C43C;
+  font-weight: 800;
+  box-shadow: 0 1px 2px rgba(60, 45, 20, .14), 0 8px 20px rgba(90, 70, 30, .16);
+}
+
+.btn--kakao:hover {
+  background-color: #FFEC5A;
+  background-image: linear-gradient(180deg, #FFEC5A 0%, #FFEC5A 100%);
+  border-color: #D8B72E;
+  box-shadow: 0 10px 24px rgba(90, 70, 30, .22);
+}
+
+.btn--kakao svg { width: 18px; height: 18px; flex: none; }
+
+/* 신청 완료 영역 — 카톡 버튼을 한 줄 전체로 두고 나머지는 아래에 모은다 */
+.receipt__actions .btn--kakao { flex: 1 1 100%; }
+
+/* 우측 하단 고정 상담 버튼 — 본문·폼·푸터를 가리지 않게 작게 */
+.kakao-float {
+  position: fixed;
+  right: 18px;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid #E3C43C;
+  border-radius: 999px;
+  background-color: #FEE500;
+  background-image: linear-gradient(180deg, #FEE500 0%, #FEE500 100%);
+  color: #1E242B;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(60, 45, 20, .14), 0 10px 24px rgba(60, 45, 20, .18);
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+
+.kakao-float svg { width: 20px; height: 20px; flex: none; }
+
+.kakao-float:hover,
+.kakao-float:focus-visible {
+  background-color: #FFEC5A;
+  background-image: linear-gradient(180deg, #FFEC5A 0%, #FFEC5A 100%);
+  color: #1E242B;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(60, 45, 20, .16), 0 14px 30px rgba(60, 45, 20, .22);
+}
+
+.kakao-float:active { transform: translateY(0); }
+
+@media (max-width: 560px) {
+  .kakao-float {
+    right: 12px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 7px;
+    padding: 9px 13px 9px 10px;
+    font-size: 12.5px;
+  }
+  .kakao-float svg { width: 18px; height: 18px; }
+}
+
+@media print { .kakao-float { display: none; } }
+
+/* 푸터 카카오톡 채널 줄 — 골드 톤으로만 살짝 강조 */
+.footer__kakao { color: var(--gold-deep) !important; font-weight: 700; }
+.footer__kakao:hover { color: var(--accent) !important; }
