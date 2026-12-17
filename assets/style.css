@@ -2500,6 +2500,29 @@ input[type="range"]::-moz-range-thumb {
 .footer__legal { max-width: 820px; }
 .footer__legal p { margin: 0 0 8px; }
 
+.footer__tagline {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #9A671F;
+  letter-spacing: -.01em;
+}
+
+.footer__operator {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #4B5563;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+
+.footer__operator a {
+  color: #805118;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- 모달 ---------- */
 
 .modal {
