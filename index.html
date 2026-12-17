@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>바른건축견적연구소 | 시공사 견적서, 도장 찍기 전에 딱 1번만 팩트체크</title>
+<title>바른건축견적연구소 | 건축주 공사비 계산 · 견적서 검증과 비교</title>
 <meta name="description" content="시공사 견적서 도장 찍기 전, 과다 청구 단가·누락 공종 추가금·계약서 독소조항을 무료로 짚어 드립니다. 업체명·개인정보는 가리고 보내셔도 됩니다. 1장 무료 진단 리포트 발송.">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
@@ -42,6 +42,9 @@
   "sameAs": ["https://www.instagram.com/bareun_gyeonjeok/", "https://www.youtube.com/@bareun_gyeonjeok"]
 }
 </script>
+<style>.paths{display:grid;gap:10px;margin:22px 0}.paths a{display:flex;gap:5px 12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid #d8cebd;border-radius:12px;background:white;color:#1e242b;font-size:16px;letter-spacing:-.035em}.paths span{color:#805118;font-size:14px;font-weight:700}.paths a:hover,.paths a:focus-visible{background:#fff4dc;border-color:#b47b2b}.hero__copy .hero__sub{line-height:1.7;word-break:keep-all}.hero__copy .hero__promise{font-size:15px;line-height:1.65;word-break:keep-all}@media(max-width:560px){.paths a{padding:12px 14px;flex-direction:column;align-items:flex-start}.hero__copy h1{font-size:clamp(30px,8.4vw,40px)}}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:18px}.review-grid article{padding:26px;border:1px solid #dfd6c6;border-radius:18px;background:white;display:flex;flex-direction:column;gap:15px;word-break:keep-all}.review-grid h3{font-size:22px;letter-spacing:-.04em}.review-grid p,#reviewInfo,.review-cost{line-height:1.75;color:#474f58;font-size:16px}.review-grid strong{color:#815315;font-size:15px}.review-grid a{margin-top:auto}.review-cost{margin:22px 0 0;padding:20px;border-left:3px solid #b47b2b;background:#faf8f5;word-break:keep-all}#reviewInfo{margin-top:10px;font-size:14px}
+</style>
 </head>
 
 <body>
@@ -80,23 +83,24 @@
   <section class="hero">
     <div class="wrap hero__inner">
       <div class="hero__copy">
-        <p class="eyebrow">건축주 편 · 독립 견적 검증 연구소</p>
+        <p class="eyebrow">건축주를 위한 공사비 검토</p>
 
-        <h1>시공사 견적서,<br>도장 찍기 전에 <span class="hl">딱 1번만</span><br><span class="hl2">팩트체크</span> 받으세요</h1>
+        <h1>이 견적에 어디까지<br><span class="hl2">포함됐을까요?</span></h1>
 
         <p class="hero__sub">
-          업체명·개인정보는 가리고 보내셔도 됩니다 · <strong>1장 무료 진단 리포트</strong> 발송
+          전기 인입, 소방, 외부 포장처럼 별도 비용이 생길 수 있는 항목을 찾아 시공사에 물어볼 내용을 정리해 드립니다.
         </p>
+
+        <div class="paths">
+          <a href="#calc"><b>견적서가 아직 없어요</b><span>예산 계산하기 →</span></a>
+          <a href="#apply" data-review="0"><b>견적서 한 부를 받았어요</b><span>무료 1차 진단 →</span></a>
+          <a href="#apply" data-review="1"><b>여러 견적을 비교하고 싶어요</b><span>비교 상담 문의 →</span></a>
+        </div>
 
         <p class="hero__promise">
-          <strong>무조건 공사비를 깎아주는 곳이 아닙니다.</strong>
-          착공 후 <b>추가공사비 폭탄</b>과 <b>누락 공종</b>을 계약 전에 미리 막아주는 곳입니다.
+          1차 진단은 무료입니다. 업체별 공사 범위와 사양을 맞춰 비교하는 정밀 검토는 비용을 먼저 안내드립니다.
         </p>
-
-        <div class="hero__cta">
-          <a class="btn btn--primary" href="#apply">무료 1차 진단 신청</a>
-          <a class="btn btn--line" href="#calc">30초 적정가 계산하기</a>
-        </div>
+        <p><a href="#services" style="color:#78531d;text-decoration:underline">검토별 결과물과 비용 안내</a></p>
 
         <ul class="hero__meta">
           <li>타사 견적서 1부면 충분</li>
@@ -185,6 +189,41 @@
           <span><b>건축주 편 독립 검토</b><small>시공사·업체 소개 없음</small></span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 검토 범위와 비용 ============ -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">검토 범위와 비용</p>
+        <h2>계약 전에 무엇을 결정해야 하나요?</h2>
+        <p>예를 들어 공장 신축 견적에서 A사는 외부 포장을 제외하고 B사는 포함했다면, 두 업체의 포장 면적과 두께를 맞춘 뒤 총액을 비교해야 합니다.</p>
+      </div>
+      <div class="review-grid">
+        <article>
+          <strong>견적서 1부 · 무료</strong>
+          <h3>빠진 공사가 있나요?</h3>
+          <p>주요 단가와 공사 범위를 살펴보고 시공사에 확인할 사항을 A4 한 장에 정리합니다. 자료를 받은 뒤 3영업일 안에 보내드립니다.</p>
+          <a href="#apply" class="btn btn--primary">무료 진단 신청</a>
+        </article>
+        <article>
+          <strong>견적서 2부 이상 · 유료</strong>
+          <h3>어느 견적이 더 유리한가요?</h3>
+          <p>업체별 포함 공사와 별도 비용, 자재 사양을 나란히 정리합니다. 같은 조건으로 환산한 금액과 추가로 확인할 항목을 비교표로 드립니다.</p>
+          <a href="#apply" data-review="1" class="btn btn--line">비교 검토 비용 문의</a>
+        </article>
+        <article>
+          <strong>도면과 견적서 · 유료</strong>
+          <h3>도면과 수량이 맞나요?</h3>
+          <p>선택한 공종의 도면과 내역서를 대조합니다. 규격과 수량이 다른 부분을 표시한 검토표와 시공사에 보낼 질문 목록을 드립니다.</p>
+          <a href="#apply" data-review="2" class="btn btn--line">도면 대조 비용 문의</a>
+        </article>
+      </div>
+      <p class="review-cost">
+        <b>유료 검토는 어떻게 결제하나요?</b><br>
+        자료를 확인한 뒤 검토 범위, 총비용, 결과물과 납기를 먼저 안내합니다. 진행에 동의하시면 결제 방법을 별도로 안내드립니다. 문의만으로 비용이 청구되지 않습니다.
+      </p>
     </div>
   </section>
 
@@ -522,14 +561,23 @@
   <section class="section section--soft" id="apply">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">무료 견적 진단 신청</p>
-        <h2>아래 내용만 적어 주세요.<br>30초면 끝납니다.</h2>
-        <p>받으신 견적서는 신청 후 메일·인스타 DM으로 보내주시면 됩니다. 업체명·개인정보는 가리셔도 진단에 문제 없습니다.</p>
+        <p class="eyebrow">견적 진단 · 정밀 검토 문의</p>
+        <h2>어떤 검토가 필요하세요?</h2>
+        <p>신청서를 만든 뒤 이메일이나 인스타그램 DM으로 자료와 함께 보내 주세요. 견적서 속 업체명과 개인정보는 가리셔도 됩니다.</p>
       </div>
 
       <div class="form-wrap">
 
         <form class="form" id="applyForm" novalidate>
+          <div class="field">
+            <label for="reviewKind">검토 종류</label>
+            <select id="reviewKind" name="service" aria-describedby="reviewInfo">
+              <option>무료 1차 진단</option>
+              <option>업체별 비교 검토 비용 문의</option>
+              <option>도면 대조 비용 문의</option>
+            </select>
+            <p aria-live="polite" id="reviewInfo">견적서 한 부를 보내 주세요.</p>
+          </div>
           <p class="form-notice">
             <b>총 공사비 3,000만 원 이상, 시공사 견적서 또는 도면 보유 건을 우선 정밀 검토합니다.</b>
             1,000만 원 이하 소액·부분 공사는 상단 <a href="#calc">간이 계산기</a>로 먼저 가늠해 보실 수 있습니다.
@@ -613,12 +661,12 @@
 
           <label class="consent">
             <input type="checkbox" id="fConsent" required>
-            <span>입력하신 내용은 무료 진단 회신 목적으로만 사용하며, 그 외 목적으로 이용하거나 제3자에게 제공하지 않습니다.</span>
+            <span>입력하신 내용은 견적 검토 및 문의 회신 목적으로만 사용하며, 그 외 목적으로 이용하거나 제3자에게 제공하지 않습니다.</span>
           </label>
 
           <p class="form__error" id="formError" role="alert"></p>
 
-          <button class="btn btn--primary btn--block" type="submit">무료 진단 신청서 만들기</button>
+          <button class="btn btn--primary btn--block" type="submit">신청 내용 확인하기</button>
           <noscript>
             <p class="receipt__note" style="display:block">
               지금 사용 중인 브라우저에서 스크립트가 꺼져 있어 신청서가 자동으로 만들어지지 않습니다.
@@ -631,7 +679,7 @@
 
         <div class="receipt" id="receipt" aria-live="polite">
           <h3><span class="tick">✓</span> 신청서가 준비됐습니다</h3>
-          <p class="lead">아래 3가지 중 편한 방법으로 보내 주세요. 하나만 하시면 접수됩니다.</p>
+          <p class="lead">이메일 또는 인스타 DM으로 직접 보내야 접수됩니다.</p>
           <pre id="receiptText"></pre>
 
           <div class="receipt__actions">
@@ -654,7 +702,7 @@
             <ol>
               <li>신청서 작성 — 30초, 지금 이 화면</li>
               <li>견적서 전달 — 메일·DM, 업체명 가림 가능</li>
-              <li>3영업일 내 1장 리포트 회신</li>
+              <li>무료 진단은 3영업일 안에 회신, 유료 검토는 비용과 납기 안내</li>
             </ol>
           </div>
           <div class="side-card">
@@ -677,7 +725,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">이렇게 진행됩니다</p>
-        <h2>복잡한 절차 없이,<br>견적서 1장으로 시작합니다</h2>
+        <h2>무료 진단은 이렇게 진행합니다</h2>
         <p>도면이 없어도 됩니다. 견적서만 있으면 1차 진단이 가능합니다.</p>
       </div>
 
@@ -709,7 +757,7 @@
       <div class="faq">
         <details>
           <summary>진단은 정말 무료인가요?</summary>
-          <p>1차 진단 리포트까지는 무료입니다. 리포트를 받으신 뒤 더 깊은 검토(정밀 내역 비교·계약 자문)가 필요할 때만 별도로 안내드리고, 원하지 않으시면 거기서 끝납니다.</p>
+          <p>1차 진단 리포트까지는 무료입니다. 리포트를 받으신 뒤 더 깊은 검토(업체별 비교·도면 대조)가 필요할 때만 별도로 안내드리고, 원하지 않으시면 거기서 끝납니다.</p>
         </details>
         <details>
           <summary>견적서에 업체명이 보여도 되나요?</summary>
@@ -789,6 +837,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/app.js?v=20261216h"></script>
+<script src="assets/app.js?v=20261217a"></script>
 </body>
 </html>

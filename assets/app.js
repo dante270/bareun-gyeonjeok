@@ -386,7 +386,7 @@ function clearError() {
 
 function buildSummary(data, withNote) {
   const lines = [
-    '[바른건축견적연구소 무료 견적 진단 신청]',
+    `[바른건축견적연구소] ${data.service || '무료 1차 진단'}`,
     '',
     `· 이름/별칭 : ${data.name}`,
     `· 연락처 : ${data.phone}`,
@@ -421,6 +421,7 @@ if (form) {
       scale: fScale ? fScale.value : '',
       docs: pickedDocs(),
       amount: $('#fAmount').value.trim(),
+      service: document.getElementById('reviewKind')?.value || '무료 1차 진단',
       memo: fMemo.value.trim(),
     };
     const phoneDigits = normalizePhone(data.phone);
@@ -454,8 +455,10 @@ if (form) {
     }
 
     receiptText.textContent = lastSummary;
+    const lead = receipt.querySelector('.lead');
+    if (lead) lead.textContent = autoSent ? '신청 내용이 접수됐습니다.' : '아직 전송되지 않았습니다. 신청 내용과 자료를 이메일이나 인스타 DM으로 보내 주세요. 복사만으로는 접수되지 않습니다.';
 
-    const subject = `[바른건축견적연구소] 무료 견적 진단 신청 — ${data.name} / ${data.ctype}`;
+    const subject = `[바른건축견적연구소] ${data.service} — ${data.name} / ${data.ctype}`;
     btnMail.href =
       `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildSummary(data, true))}`;
     btnDm.href = `https://ig.me/m/${CONFIG.INSTAGRAM}`;
@@ -718,3 +721,22 @@ if (CONFIG.RECENT_REQUESTS_URL) {
     })
     .catch(() => {});
 }
+(function setupReview(){
+  const select=document.getElementById('reviewKind');
+  if (!select) return;
+  const info=document.getElementById('reviewInfo');
+  const guidance=[
+    '견적서 한 부를 보내 주세요. 주요 누락과 단가 확인 사항을 한 장으로 정리합니다.',
+    '같은 현장의 업체별 견적서를 보내 주세요. 비교 범위와 비용을 먼저 안내합니다.',
+    '견적서와 도면을 함께 보내 주세요. 검토할 공종과 수량 산출 범위, 비용을 먼저 안내합니다.'
+  ];
+  function update(){ info.textContent=guidance[select.selectedIndex]; }
+  select.addEventListener('change', update);
+  update();
+  document.querySelectorAll('a[href="#apply"]').forEach(link=>link.addEventListener('click',()=>{
+    form.classList.remove('is-off');
+    receipt.classList.remove('is-on');
+    select.selectedIndex=Number(link.dataset.review || 0);
+    update();
+  }));
+})();
