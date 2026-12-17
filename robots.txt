@@ -1,0 +1,14 @@
+# 바른건축견적연구소 — https://bareungyeonjeok.co.kr
+# 검색 로봇(네이버 Yeti, 구글 Googlebot 등) 공통 규칙
+
+User-agent: *
+Allow: /
+# 내부 진행현황 페이지(noindex) — 색인 제외
+Disallow: /progress.html
+
+# 네이버 서치어드바이저
+User-agent: Yeti
+Allow: /
+Disallow: /progress.html
+
+Sitemap: https://bareungyeonjeok.co.kr/sitemap.xml
