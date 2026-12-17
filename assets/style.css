@@ -3716,3 +3716,180 @@ section[id], main[id] { scroll-margin-top: 80px; }
 }
 
 .spec-message__list b { color: var(--ink); }
+
+/* =========================================================
+   강제 다크(Auto Dark · WebView ForceDark) 차단 — 2026-12-17
+   안드로이드 WebView·인앱 브라우저·일부 브라우저의 강제 반전은
+   '단색 background-color'를 검정으로 바꾼다.
+   반면 배경에 '이미지'(그라디언트 포함)가 깔린 요소는 반전 대상에서 빠진다.
+   그래서 화면에 보이는 밝은 면마다 원래 색과 같은 아주 옅은 그라디언트를
+   background-image로 함께 깔아, 색은 그대로 두고 반전만 막는다.
+   (같은 색 그라디언트라 라이트 모드에서는 픽셀 결과가 기존과 동일하다)
+   ========================================================= */
+:root { color-scheme: only light !important; }
+
+/* 1) 흰색 면 */
+html,
+body,
+.section,
+.footer,
+.report-card,
+.float-card,
+.point,
+.board,
+.case-summary,
+.case,
+.trust__item,
+.fair,
+.calc,
+.calc__tip,
+.calc-link,
+.type,
+.chip,
+.step,
+.form,
+.field input,
+.field select,
+.field textarea,
+.field .check,
+.check,
+.area-row input,
+.receipt,
+.side-card,
+.faq details,
+.faq--navy details,
+.modal__inner,
+.btn--ghost,
+.btn--line,
+.paths a,
+.std-jump a,
+.region,
+.std-chip,
+.std-panel.is-on,
+.grade,
+.howto-item,
+.spec-case,
+.review-grid article,
+.trust__quote,
+.compare__col,
+.region-note__watch,
+.std-photo,
+.pg-card,
+.pg-stage.is-done,
+.pg-callout,
+.pg-chips li,
+.std-toolbar__area input,
+.spec-total--mid,
+.spec-pair__fig,
+.std-table tbody tr,
+.std-table--sum tbody th {
+  background-color: #FFFFFF !important;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%) !important;
+}
+
+/* 반투명 유리 면 — 원래 투명도 그대로 유지 */
+.topbar {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, .82) 100%) !important;
+}
+.float-card {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .95) 100%) !important;
+}
+.btn--line {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .92) 100%) !important;
+}
+
+/* 2) 웜 아이보리 면 (뒤에 선언해 겹치는 요소에서 우선) */
+html,
+body,
+.section--soft,
+.section--navy,
+.final,
+.review-cost,
+.pg-stage.is-next,
+.fair__list li,
+.tag,
+.receipt pre,
+.receipt__note,
+.region-note,
+.std-toolbar,
+.grade--low,
+.notice-box,
+.spec-total,
+.std-table thead th,
+.std-table tbody th {
+  background-color: #FAF8F5 !important;
+  background-image: linear-gradient(180deg, #FAF8F5 0%, #FAF8F5 100%) !important;
+}
+
+/* 3) 골드 톤 강조 면 */
+.eyebrow,
+.rc-ic,
+.float-card__ic--outline,
+.point__icon,
+.board__note,
+.rq__status--done,
+.badge--done,
+.case__result,
+.form-notice,
+.report-card__alert,
+.spec-case__after,
+.std-panel__note,
+.pg-note-tag,
+.trust__item h3 .no,
+.chip.is-on,
+.type:has(input:checked),
+.check:has(input:checked),
+.region:has(input:checked),
+.std-chip.is-on,
+.std-total,
+.std-photo__badge,
+.howto-item h3 .no,
+.receipt h3 .tick,
+.step::before,
+.region-note__rate,
+.faq details[open] summary::after {
+  background-color: #FEF7E8 !important;
+  background-image: linear-gradient(180deg, #FEF7E8 0%, #FEF7E8 100%) !important;
+}
+
+/* 4) 회색 톤 면 */
+.report-card__tag,
+.compare__tag,
+.std-photo img,
+.spec-pair__fig img,
+.bar,
+.faq summary::after {
+  background-color: #F4F0E7 !important;
+  background-image: linear-gradient(180deg, #F4F0E7 0%, #F4F0E7 100%) !important;
+}
+
+/* 흰색에 가까운 미색 면 */
+.compare__col.is-win {
+  background-color: #FFFDF7 !important;
+  background-image: linear-gradient(180deg, #FFFDF7 0%, #FFFDF7 100%) !important;
+}
+
+/* 5) 호버·선택 상태도 같은 방식으로 (배경 이미지가 색 변화를 덮지 않게) */
+.paths a:hover,
+.paths a:focus-visible {
+  background-color: #FFF4DC !important;
+  background-image: linear-gradient(180deg, #FFF4DC 0%, #FFF4DC 100%) !important;
+  border-color: #B47B2B !important;
+}
+.topbar__nav a:hover,
+.topbar__nav a:focus-visible,
+.topbar__nav a.is-current {
+  background-color: #F4F0E7 !important;
+  background-image: linear-gradient(180deg, #F4F0E7 0%, #F4F0E7 100%) !important;
+}
+
+/* 6) 시스템 다크 설정에서도 같은 색을 다시 못박는다 */
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background-color: #FAF8F5 !important;
+    background-image: linear-gradient(180deg, #FAF8F5 0%, #FAF8F5 100%) !important;
+    color: #1E242B !important;
+    color-scheme: only light !important;
+  }
+}
