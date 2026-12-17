@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진행 현황 (내부용) | 바른건축견적연구소</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="description" content="바른건축견적연구소 내부 진행 현황 페이지입니다. 검색엔진에 노출하지 않습니다.">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261216h">
+<script>document.documentElement.classList.add('js');</script>
+
+<style>
+/* ===== 진행 현황(내부용) 전용 — 기존 웜톤 토큰만 사용 ===== */
+.pg-note-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+@media (min-width: 900px) { .pg-note-tag { margin-left: auto; flex: none; } }
+
+.pg-summary {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 14px;
+}
+@media (min-width: 780px) { .pg-summary { grid-template-columns: repeat(3, 1fr); } }
+
+.pg-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px 20px 18px;
+  box-shadow: var(--shadow-xs);
+}
+.pg-card.is-live {
+  border-color: var(--accent-line);
+  background: linear-gradient(180deg, #FFFDF8, #fff 62%);
+  box-shadow: var(--shadow-sm);
+}
+.pg-card__k {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--faint);
+}
+.pg-card__v {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.pg-card.is-live .pg-card__v { color: var(--accent-deep); }
+.pg-card__d { margin: 0; font-size: 13.5px; line-height: 1.62; color: var(--muted); }
+
+.pg-count {
+  display: grid;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+@media (min-width: 620px) { .pg-count { grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; } }
+@media (min-width: 620px) {
+  .pg-count li { padding: 0 20px; border-left: 1px solid var(--line); }
+  .pg-count li:first-child { padding-left: 0; border-left: 0; }
+}
+.pg-count b { display: block; font-size: 22px; font-weight: 800; color: var(--gold-deep); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pg-count span { font-size: 12.5px; font-weight: 600; color: var(--faint); }
+
+.pg-stages { display: grid; gap: 16px; }
+
+.pg-stage {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 22px 22px 20px;
+  box-shadow: var(--shadow-xs);
+}
+.pg-stage.is-done { border-left-color: var(--accent); }
+.pg-stage.is-live {
+  border-left-color: var(--amber);
+  background: linear-gradient(180deg, #FFFDF8, #fff 55%);
+  box-shadow: var(--shadow-sm);
+}
+.pg-stage.is-next { background: var(--bg-soft); }
+
+.pg-stage__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 4px;
+}
+.pg-stage__no {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--accent-deep);
+  font-variant-numeric: tabular-nums;
+}
+.pg-stage__head .badge { margin-left: auto; }
+.pg-stage h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  font-weight: 800;
+  color: var(--ink);
+}
+.pg-stage__sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--faint);
+  line-height: 1.6;
+}
+.pg-stage .case__points { font-size: 14px; }
+.pg-stage .case__points li { line-height: 1.72; }
+
+.pg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pg-chips li {
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--faint);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.pg-stage.is-next .pg-chips li { background: var(--bg-tint); }
+
+/* 공종별 커버리지 */
+.pg-bars {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line-soft);
+}
+.pg-bar__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.pg-bar__top em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--faint);
+  margin-left: 7px;
+}
+.pg-bar__top b {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-deep);
+  font-variant-numeric: tabular-nums;
+}
+.pg-bar__top.is-low b { color: var(--amber); }
+.pg-bar__track {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--bg-tint);
+  overflow: hidden;
+}
+.pg-bar__track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.pg-bar__top.is-low + .pg-bar__track i { background: var(--line-strong); }
+
+.pg-callout {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.68;
+}
+.pg-callout b { font-weight: 800; color: var(--ink); }
+
+.pg-foot {
+  margin: 22px 0 0;
+  font-size: 12.5px;
+  color: var(--faint);
+  line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ 상단 바 ============ -->
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="index.html" aria-label="바른건축견적연구소 홈">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGoldTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E6C68F"/>
+            <stop offset="1" stop-color="#BC9558"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="14" fill="#1B2A4A"/>
+        <path d="M32 15.15 L46.5 24.1 L46.5 48.85 L17.5 48.85 L17.5 24.1 Z" fill="none" stroke="url(#brandGoldTop)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24.9 35.6 L29.85 40.4 L39.9 29.7" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>바른건축견적연구소</span>
+    </a>
+    <nav class="topbar__nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="standards.html">평단가 기준표</a>
+    </nav>
+    <span class="pg-note-tag">내부용 · 검색 비공개</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 히어로 ============ -->
+  <section class="std-hero">
+    <div class="wrap std-hero__inner">
+      <p class="eyebrow">시스템 구축 진행 현황 · 2026-12-17 09:01 기준</p>
+      <h1>견적 검증 시스템,<br><span class="hl">1~8-1단계</span> 완료<br><span class="hl2">8-2단계</span> 진행 중</h1>
+      <p class="std-hero__sub">
+        1단계(공종 표준화)부터 8-1단계(DB 확대·재검증)까지 시제품 v10으로 완료했고,
+        8-2단계(이표기 자동 매칭)를 2026-12-17 09:00에 착수했습니다.
+        9단계(웹·결제 정식 연동)는 단가·매칭 고도화 뒤에 진행합니다.
+      </p>
+      <ul class="std-hero__meta">
+        <li>기준 시각 2026-12-17 09:01</li>
+        <li>시제품 v10까지 완료</li>
+        <li>현장명·단가 금액 비공개</li>
+      </ul>
+
+      <nav class="std-jump" aria-label="페이지 목차">
+        <a href="#summary">① 전체 요약</a>
+        <a href="#stages">② 단계별 진행</a>
+        <a href="#coverage">③ 공종별 커버리지</a>
+        <a href="#todo">④ 남은 과제</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ 1. 전체 요약 ============ -->
+  <section class="section section--soft" id="summary">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">1. 전체 요약</p>
+        <h2>지금 어디까지 왔는지</h2>
+        <p>9단계 중 <b>1~8-1단계 완료</b>, <b>8-2단계 진행 중</b>, 9단계는 단가·매칭 고도화 이후로 잡혀 있습니다.</p>
+      </div>
+
+      <div class="pg-summary">
+        <div class="pg-card">
+          <p class="pg-card__k">완료</p>
+          <p class="pg-card__v">1~8-1단계</p>
+          <p class="pg-card__d">v3~v10 시제품. 실제 현장 8곳(1,862행) DB와 자재 57종 시세를 확보하고 963행 재검증까지 마쳤습니다.</p>
+        </div>
+        <div class="pg-card is-live">
+          <p class="pg-card__k">진행 중 · 2026-12-17 09:00 착수</p>
+          <p class="pg-card__v">8-2단계</p>
+          <p class="pg-card__d">이표기(H-BEAM/H형강, 샷시/창호) 통합 AI 품명·규격 자동 매칭 적용, 963행 재시험 실행 중입니다.</p>
+        </div>
+        <div class="pg-card">
+          <p class="pg-card__k">예정</p>
+          <p class="pg-card__v">9단계</p>
+          <p class="pg-card__d">웹·결제 정식 연동. 단가·매칭 고도화(8-2~8-5단계)가 끝난 뒤 착수합니다.</p>
+        </div>
+      </div>
+
+      <ul class="pg-count">
+        <li><b>1,862</b><span>확보 세부 공종(행)</span></li>
+        <li><b>57종</b><span>자재 시세(유통 30 · 소매 27)</span></li>
+        <li><b>38.4%</b><span>품명·규격·단위 일치(재검증)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2. 단계별 진행 내역 ============ -->
+  <section class="section" id="stages">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">2. 단계별 진행 내역</p>
+        <h2>단계마다 무엇을 만들었고,<br>무엇이 남았는지</h2>
+        <p>버전(v3~v10)은 내부 시제품 번호입니다. 아래 내용은 완료된 작업과 실제 측정값만 적었습니다.</p>
+      </div>
+
+      <div class="pg-stages">
+
+        <article class="pg-stage is-done">
+          <div class="pg-stage__head">
+            <span class="pg-stage__no">STAGE 1–7</span>
+            <span class="badge badge--done">완료 · v3~v8</span>
+          </div>
+          <h3>시제품 v3~v8 — 검증 파이프라인 구축</h3>
+          <p class="pg-stage__sub">견적서를 넣으면 표준화 → 단가 대조 → 오류·누락 검증 → 보고서·질의서까지 나오는 흐름을 완성했습니다.</p>
+          <ul class="case__points">
+            <li><b>v3 공종·품목 표준화</b> — 업체마다 다르게 적는 공종·품목 이름을 같은 기준으로 정리</li>
+            <li><b>v4 단가 DB·갱신</b> — 표준품셈·시중노임·자재 시세를 기준으로 한 단가 DB와 갱신 절차</li>
+            <li><b>v5 오류·누락 검증</b> — 단가 오기·물량 누락·공종 누락을 항목 단위로 표시</li>
+            <li><b>v6 견적서 자동 추출</b> — 내역서·견적서에서 항목·규격·수량·단가를 자동으로 뽑아내는 구조</li>
+            <li><b>v7 건축주 보고서·업체별 질의서</b> — 건축주용 리포트와 시공사에 그대로 물어볼 질문지를 함께 생성(내부 단가·타사 금액은 비공개 구조)</li>
+            <li><b>v8 관리자 대시보드</b> — 검증 결과·진행 상태를 한 화면에서 관리</li>
+          </ul>
+          <ul class="pg-chips">
+            <li>공종 표준화</li>
+            <li>단가 DB</li>
+            <li>오류·누락 검증</li>
+            <li>자동 추출</li>
+            <li>리포트·질의서</li>
+            <li>관리자 대시보드</li>
+          </ul>
+        </article>
+
+        <article class="pg-stage is-done">
+          <div class="pg-stage__head">
+            <span class="pg-stage__no">STAGE 8</span>
+            <span class="badge badge--done">완료 · v9</span>
+          </div>
+          <h3>1차 현장 검증 — 실제 내역서 4건(963행)</h3>
+          <p class="pg-stage__sub">시제품을 실제 내역서에 돌려, 어디서 어긋나는지 처음으로 숫자로 확인한 단계입니다.</p>
+          <ul class="case__points">
+            <li>실제 내역서 <b>4건(963행)</b>으로 1차 시험</li>
+            <li>추출 정확도와 <b>변경내역서 중복 처리</b> 로직 개선</li>
+            <li>참고단가 연결률 <b>15.5%(149행)</b> 확인 — 연결되는 항목이 적어, 고도화(8-1~8-5단계)를 먼저 하기로 결정</li>
+          </ul>
+        </article>
+
+        <article class="pg-stage is-done">
+          <div class="pg-stage__head">
+            <span class="pg-stage__no">STAGE 8-1</span>
+            <span class="badge badge--done">완료 · v10</span>
+          </div>
+          <h3>DB 확대·재검증 — 현장 8곳(1,862행) · 자재 57종</h3>
+          <p class="pg-stage__sub">단가 DB를 실제 현장 기준으로 넓히고, 같은 963행을 다시 돌려 일치율을 측정했습니다.</p>
+          <ul class="case__points">
+            <li>실제 현장 <b>8곳(1,862행)</b> 실행단가 확보</li>
+            <li>유통물가 자재 <b>30종</b> + 인테리어 소매 자재 <b>27종</b> = <b>57종</b> 시세 대조 자료</li>
+            <li>963행 재검증 — 품명·규격·단위 일치 <b>38.4%(370행)</b>, 비용 구성 일치 <b>36.7%(353행)</b></li>
+          </ul>
+          <a class="calc-link" href="#coverage" style="margin-top:16px">
+            <span class="calc-link__body">
+              <span class="calc-link__title">공종별 커버리지 보기</span>
+              <span class="calc-link__desc">전기·통신·소방은 50%대, 금속·창호·철골·타일·석재는 보완 대상</span>
+            </span>
+            <span class="calc-link__go" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="pg-stage is-live">
+          <div class="pg-stage__head">
+            <span class="pg-stage__no">STAGE 8-2</span>
+            <span class="badge badge--live">진행 중 · 2026-12-17 09:00 착수</span>
+          </div>
+          <h3>이표기 통합 — AI 품명·규격 자동 매칭</h3>
+          <p class="pg-stage__sub">같은 자재를 업체마다 다르게 적어서 생기는 미연결을 줄이는 단계입니다.</p>
+          <ul class="case__points">
+            <li><b>이표기 통합</b> — H-BEAM ↔ H형강, 샷시 ↔ 창호처럼 다르게 적힌 같은 품목을 한 기준으로 묶기</li>
+            <li>AI로 <b>품명·규격 자동 매칭</b> 적용</li>
+            <li>적용 후 <b>963행 재시험</b> 실행 중 (일치율 재측정)</li>
+          </ul>
+          <div class="pg-callout">
+            <b>진행 중</b> — 아직 결과값이 확정되지 않았습니다. 재시험 결과가 나오면 이 페이지에 반영합니다.
+          </div>
+        </article>
+
+        <article class="pg-stage is-next">
+          <div class="pg-stage__head">
+            <span class="pg-stage__no">STAGE 8-3 ~ 8-5</span>
+            <span class="badge">예정</span>
+          </div>
+          <h3>매칭·단가 고도화 잔여 단계</h3>
+          <p class="pg-stage__sub">8-2단계 결과에 따라 순서와 범위를 조정합니다.</p>
+          <ul class="case__points">
+            <li>이표기 매칭 고도화 — 남은 미연결 품목 보완</li>
+            <li>취약 공종 단가 보강 — 금속·창호, 철골, 타일·석재</li>
+          </ul>
+        </article>
+
+        <article class="pg-stage is-next">
+          <div class="pg-stage__head">
+            <span class="pg-stage__no">STAGE 9</span>
+            <span class="badge">예정</span>
+          </div>
+          <h3>웹·결제 정식 연동</h3>
+          <p class="pg-stage__sub">단가·매칭 고도화가 끝난 뒤 착수합니다.</p>
+          <ul class="case__points">
+            <li>브라우저에서 견적서를 올리고 결과를 받는 정식 웹 연동</li>
+            <li>서버·결제 연동</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <p class="pg-foot">
+        ※ 이 페이지는 내부 진행 확인용입니다. 공개 저장소에 올라가는 페이지이므로 현장명·거래처·내부 단가 금액은 적지 않았습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 3. 공종별 커버리지 ============ -->
+  <section class="section section--soft" id="coverage">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">3. 공종별 커버리지 (8-1단계 재검증)</p>
+        <h2>어느 공종이 잘 맞고,<br>어디가 비어 있는지</h2>
+        <p>963행 재검증에서 공종별로 참고단가가 연결된 비율입니다. 높은 순서대로 적었습니다.</p>
+      </div>
+
+      <div class="pg-card">
+        <div class="pg-bars">
+          <div>
+            <p class="pg-bar__top"><span>전기<em>양호</em></span><b>57.3%</b></p>
+            <div class="pg-bar__track"><i style="width:57.3%"></i></div>
+          </div>
+          <div>
+            <p class="pg-bar__top"><span>통신<em>양호</em></span><b>57.1%</b></p>
+            <div class="pg-bar__track"><i style="width:57.1%"></i></div>
+          </div>
+          <div>
+            <p class="pg-bar__top"><span>소방<em>양호</em></span><b>54.3%</b></p>
+            <div class="pg-bar__track"><i style="width:54.3%"></i></div>
+          </div>
+          <div>
+            <p class="pg-bar__top is-low"><span>타일·석재<em>보완 필요</em></span><b>13.3%</b></p>
+            <div class="pg-bar__track"><i style="width:13.3%"></i></div>
+          </div>
+          <div>
+            <p class="pg-bar__top is-low"><span>철골<em>보완 필요</em></span><b>8.8%</b></p>
+            <div class="pg-bar__track"><i style="width:8.8%"></i></div>
+          </div>
+          <div>
+            <p class="pg-bar__top is-low"><span>금속·창호<em>보완 필요</em></span><b>0%</b></p>
+            <div class="pg-bar__track"><i style="width:0%"></i></div>
+          </div>
+        </div>
+        <p class="pg-callout">
+          <b>해석</b> — 설비(전기·통신·소방)는 절반 이상 연결되지만, 금속·창호(0%)·철골(8.8%)·타일·석재(13.3%)는
+          표준 품명과 실제 표기가 크게 어긋나 거의 연결되지 않았습니다. 8-2단계 이표기 매칭과 단가 보강이 필요한 이유입니다.
+        </p>
+      </div>
+
+      <ul class="pg-count" style="margin-top:22px">
+        <li><b>38.4%</b><span>품명·규격·단위 일치(370행)</span></li>
+        <li><b>36.7%</b><span>비용 구성 일치(353행)</span></li>
+        <li><b>963행</b><span>재검증 대상</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 4. 남은 과제 ============ -->
+  <section class="section" id="todo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">4. 남은 과제</p>
+        <h2>다음에 해야 할 세 가지</h2>
+        <p>지금 순서대로 진행합니다. 8-2단계 결과에 따라 8-3~8-5단계 범위를 다시 잡습니다.</p>
+      </div>
+
+      <div class="pg-summary" style="grid-template-columns:1fr">
+        <div class="pg-card">
+          <p class="pg-card__k">과제 1 · 8-2~8-5단계</p>
+          <p class="pg-card__v" style="font-size:18px">이표기 매칭 고도화</p>
+          <p class="pg-card__d">H-BEAM/H형강, 샷시/창호 같은 이표기를 통합해 참고단가 연결률을 올립니다. 8-2단계 재시험 결과로 효과를 확인합니다.</p>
+        </div>
+        <div class="pg-card">
+          <p class="pg-card__k">과제 2</p>
+          <p class="pg-card__v" style="font-size:18px">취약 공종 단가 보강</p>
+          <p class="pg-card__d">금속·창호(0%), 철골(8.8%), 타일·석재(13.3%)가 우선 보강 대상입니다. 실제 현장 단가를 추가로 확보해야 합니다.</p>
+        </div>
+        <div class="pg-card">
+          <p class="pg-card__k">과제 3 · 9단계</p>
+          <p class="pg-card__v" style="font-size:18px">브라우저·서버/결제 연동</p>
+          <p class="pg-card__d">단가·매칭 고도화 이후 착수. 견적서 업로드부터 리포트 회신까지 웹에서 처리하는 정식 서비스 구조입니다.</p>
+        </div>
+      </div>
+
+      <p class="pg-foot">
+        기준 시각 2026-12-17 09:01 · 다음 갱신은 8-2단계 재시험 결과가 나온 시점입니다.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 푸터 ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true" style="width:26px;height:26px">
+          <defs>
+            <linearGradient id="brandGoldFoot" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E6C68F"/>
+              <stop offset="1" stop-color="#BC9558"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#1B2A4A"/>
+          <path d="M32 15.15 L46.5 24.1 L46.5 48.85 L17.5 48.85 L17.5 24.1 Z" fill="none" stroke="url(#brandGoldFoot)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24.9 35.6 L29.85 40.4 L39.9 29.7" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>바른건축견적연구소</span>
+      </a>
+      <div class="footer__links">
+        <a href="index.html">홈</a>
+        <a href="standards.html">평당가 상·중·하 기준표</a>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p>내부 진행 현황 페이지입니다. 검색엔진 색인(noindex, nofollow)을 막아 두었고, 상단 메뉴에는 노출하지 않습니다.</p>
+      <p>© 2026 바른건축견적연구소. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
