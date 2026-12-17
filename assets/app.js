@@ -12,7 +12,8 @@
      방식만 사용합니다 (지금 상태).
    --------------------------------------------------------- */
 const CONFIG = {
-  SUBMIT_WEBHOOK_URL: '', // 예) 'https://script.google.com/macros/s/.../exec'
+  // Google Apps Script 웹앱(doPost) — 바른건축견적연구소_진단신청 시트 기록 + 메일 알림
+  SUBMIT_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycby6FBWBlDX7QExabFnMtuNjZw3ZartTkLpxorGsSXiMcinkeZV7MkabncgudavWmncw/exec',
   // 최근 접수·검토 현황을 구글 시트 등에서 JSON(배열)으로 받아올 주소.
   // 비워 두면 아래 RECENT_REQUESTS에 직접 적은 '실제 확인 건'만 표시합니다.
   RECENT_REQUESTS_URL: '',
@@ -445,8 +446,11 @@ if (form) {
       try {
         const res = await fetch(CONFIG.SUBMIT_WEBHOOK_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          // Apps Script 웹앱은 JSON Content-Type의 CORS 사전요청(OPTIONS)에 응답하지 않습니다.
+          // 사전요청이 생기지 않는 text/plain으로 보내고, 본문은 JSON 문자열 그대로 전달합니다.
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ ...data, page: location.href, sent_at: new Date().toISOString(), source: 'bareun-landing' }),
+          redirect: 'follow',
         });
         autoSent = res.ok;
       } catch (err) {
