@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>바른건축견적연구소 | 건축주 공사비 계산 · 견적서 검증과 비교</title>
-<meta name="description" content="건축주 편에서 시공사 견적서의 과다 단가·누락 공사·계약 독소조항을 무료로 1차 진단해 드립니다.">
+<meta name="description" content="건축주 편에서 시공사 견적서의 평당가 위치와 누락·과다 의심 항목을 무료로 1차 진단해 드립니다.">
 <meta name="color-scheme" content="light only">
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="바른건축견적연구소">
 <meta property="og:title" content="시공사 견적서, 도장 찍기 전에 딱 1번만 팩트체크 받으세요">
-<meta property="og:description" content="과다 청구 단가 · 누락 공종 추가금 · 계약서 독소조항을 1장 리포트로 무료 진단. 업체명은 가리고 보내셔도 됩니다.">
+<meta property="og:description" content="평당가 위치 · 누락 의심 공종 · 과다 의심 항목과 시공사 질문을 A4 1장으로 무료 진단. 업체명은 가리고 보내셔도 됩니다.">
 <meta property="og:url" content="https://bareungyeonjeok.co.kr/">
 <meta property="og:image" content="https://bareungyeonjeok.co.kr/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "바른건축견적연구소",
-  "description": "건축주를 대신해 타사(시공사) 견적서의 과다 청구 단가, 누락 공종 추가금, 계약서 독소조항을 대조·진단하는 무료 견적 검증 서비스.",
+  "description": "건축주를 대신해 타사(시공사) 견적서의 과다 청구 단가, 누락 공종 추가금, 계약서 독소조항을 대조·진단하는 건축주 편 견적 검증 서비스 (1차 진단 무료).",
   "url": "https://bareungyeonjeok.co.kr/",
   "image": "https://bareungyeonjeok.co.kr/assets/og.png",
   "email": "bareun.gyeonjeok@gmail.com",
@@ -69,7 +69,24 @@
 .review-grid .price{display:flex;align-items:baseline;gap:7px;margin:0 0 2px}
 .review-grid .price b{font-size:23px;font-weight:800;letter-spacing:-.04em;color:#1E242B}
 .review-grid .price span{font-size:12.5px;font-weight:700;color:#815315}
-/* V29 — 신뢰 문구·공정성 원칙 */
+/* V30 — 26항목 점검표 */
+.hero__stats a{display:block;color:inherit;text-decoration:none}
+.hero__stats a span{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.hero__stats a:hover span{color:#8A5A17;text-decoration-color:#B8862F}
+.ck26{margin:30px 0 0;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-xs);scroll-margin-top:84px}
+.ck26 h3{margin:0 0 8px;font-size:20px;letter-spacing:-.03em}
+.ck26 h3 .gold{color:#9A671F}
+.ck26__lead{margin:0 0 18px;font-size:15px;line-height:1.72;color:#474f58;word-break:keep-all}
+.ck26__grid{display:grid;gap:12px}
+@media(min-width:760px){.ck26__grid{grid-template-columns:repeat(2,1fr)}}
+.ck26__grp{padding:16px 18px;border:1px solid var(--line-soft);border-radius:var(--radius-sm);background:var(--bg-soft)}
+.ck26__grp h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15.5px;color:#1E242B;letter-spacing:-.02em}
+.ck26__grp h4 small{margin-left:auto;padding:2px 9px;border-radius:999px;background:#F5E9CF;color:#8A5A17;font-size:12px;font-weight:700;white-space:nowrap}
+.ck26__grp h4 small.is-paid{background:#E9ECF2;color:#3C4A66}
+.ck26__grp ol{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:14.5px;line-height:1.6;color:#374151;word-break:keep-all}
+.ck26__grp li{display:flex;gap:8px}
+.ck26__grp li i{flex:none;min-width:22px;font-style:normal;font-weight:700;color:#B8862F;font-variant-numeric:tabular-nums}
+.ck26__note{margin:16px 0 0;font-size:13.5px;line-height:1.7;color:#6b7280;word-break:keep-all}/* V29 — 신뢰 문구·공정성 원칙 */
 .trust__quote{margin:22px 0 0;padding:20px 22px;border-left:3px solid var(--accent);background:#fffdf7;border-radius:0 12px 12px 0;font-size:16.5px;line-height:1.78;font-weight:600;color:#1E242B;letter-spacing:-.02em;word-break:keep-all}
 .trust__quote b{color:#9A671F}
 .fair{margin:26px 0 0;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-xs)}
@@ -150,7 +167,7 @@
         </ul>
 
         <ul class="hero__stats">
-          <li><b>26항목</b><span>과다·누락 점검 항목</span></li>
+          <li><a href="#checklist"><b>26항목</b><span>과다·누락 점검 항목</span></a></li>
           <li><b>3영업일</b><span>리포트 발송 기준</span></li>
           <li><b>0원</b><span>1차 진단 비용</span></li>
         </ul>
@@ -162,7 +179,7 @@
           <div class="report-card__top">
             <span class="report-card__dot"></span>
             <span class="report-card__label">견적 검증 리포트 · 미리보기</span>
-            <span class="report-card__tag">예시</span>
+            <span class="report-card__tag">정밀 검토 예시</span>
           </div>
 
           <div class="report-card__hero">
@@ -273,7 +290,7 @@
         <article>
           <p class="price"><b>0원</b><span>무료 1차 진단</span></p>
           <h3>견적서에서 먼저 물어볼 것은?</h3>
-          <p>견적 1부에서 빠졌거나 겹친 항목을 찾아, 시공사에 물어볼 질문 최대 3개를 정리합니다. 현장당 1회, 자료를 받은 뒤 3영업일 안에 보내드립니다.</p>
+          <p>견적서 1부를 기준표와 대조해 평당가 위치(하·중·상)를 짚고, 누락 의심 공종·과다 의심 항목을 각각 최대 3개, 시공사에 물어볼 질문 3개를 A4 1장으로 정리합니다. 현장당 1회, 자료를 받은 뒤 3영업일 안에 보내드립니다.</p>
           <a href="#apply" data-review="0" class="btn btn--primary">무료 진단 신청</a>
         </article>
         <article>
@@ -363,6 +380,60 @@
           </ul>
         </article>
       </div>
+
+      <div class="ck26" id="checklist">
+        <h3>견적서 점검 <span class="gold">26항목</span></h3>
+        <p class="ck26__lead">모든 견적서를 같은 순서로 봅니다. 무료 1차 진단은 견적서만으로 확인할 수 있는 A~C 22항목을 점검해 핵심을 A4 1장으로 요약하고, D 4항목은 계약서를 함께 보는 유료 검토에서 다룹니다.</p>
+        <div class="ck26__grid">
+          <div class="ck26__grp">
+            <h4>A. 단가 과다 <small>무료 진단 포함</small></h4>
+            <ol>
+              <li><i>01</i>레미콘 단가</li>
+              <li><i>02</i>철근 단가</li>
+              <li><i>03</i>거푸집(형틀) 단가</li>
+              <li><i>04</i>철골 H빔 자재·가공·설치 단가</li>
+              <li><i>05</i>판넬 단가</li>
+              <li><i>06</i>창호 단가</li>
+              <li><i>07</i>방수 단가</li>
+              <li><i>08</i>타일·석재 마감 단가</li>
+              <li><i>09</i>전기·설비 자재 단가</li>
+            </ol>
+          </div>
+          <div class="ck26__grp">
+            <h4>B. 수량·계산 <small>무료 진단 포함</small></h4>
+            <ol>
+              <li><i>10</i>수량 과다 산출</li>
+              <li><i>11</i>같은 항목 중복 계상</li>
+              <li><i>12</i>단가×수량 계산 오류</li>
+              <li><i>13</i>자재 할증률 과다</li>
+              <li><i>14</i>간접비(경비·일반관리비·이윤) 비율 과다</li>
+            </ol>
+          </div>
+          <div class="ck26__grp">
+            <h4>C. 누락 공종 <small>무료 진단 포함</small></h4>
+            <ol>
+              <li><i>15</i>한전 전기 인입·수전설비</li>
+              <li><i>16</i>부지 정지·토목</li>
+              <li><i>17</i>우수·오수 관로·정화조</li>
+              <li><i>18</i>외부 포장</li>
+              <li><i>19</i>폐기물 처리</li>
+              <li><i>20</i>소방 설비</li>
+              <li><i>21</i>가설(비계·울타리·가설 전기·수도)</li>
+              <li><i>22</i>측량·인허가·준공 관련 비용</li>
+            </ol>
+          </div>
+          <div class="ck26__grp">
+            <h4>D. 계약 조건 <small class="is-paid">계약서 검토 시</small></h4>
+            <ol>
+              <li><i>23</i>물가변동 배제 특약</li>
+              <li><i>24</i>지체상금 조건</li>
+              <li><i>25</i>기성금 지급 조건</li>
+              <li><i>26</i>하자보수 기간·보증</li>
+            </ol>
+          </div>
+        </div>
+        <p class="ck26__note">※ 단가는 실제 시공 현장 단가와 2026년 시중노임·자재 시세에 대조합니다. 무료 진단 결과에는 이 중 누락 의심·과다 의심 항목을 각각 최대 3개까지 추려 드립니다.</p>
+      </div>
     </div>
   </section>
 
@@ -396,7 +467,7 @@
         </div>
       </div>
       <p class="board__basis">
-        ※ 목록은 2026-12-16 기준으로 확인된 건입니다. 상호·지번·실명은 가린 익명 사례이며, 새 접수 건이 확인되면 순서대로 반영합니다. 신청서 자동 접수(구글 시트)를 연결하면 새 접수 건이 이 목록에 바로 반영됩니다.
+        ※ 목록은 2026-12-16 기준으로 확인된 건입니다. 상호·지번·실명은 가린 익명 사례이며, 새 접수 건이 확인되면 순서대로 반영합니다.
       </p>
     </div>
   </section>
@@ -552,7 +623,7 @@
     <div class="wrap">
       <div class="sample">
         <figure class="sample__figure" id="sampleThumb" role="button" tabindex="0" aria-label="샘플 리포트 크게 보기">
-          <img src="assets/sample-report.png" alt="건축주 무료 견적 진단 리포트 샘플 — 과다 청구 의심 항목, 누락 공종, 계약서 독소조항을 A4 1장으로 정리한 예시" loading="lazy">
+          <img src="assets/sample-report.png" alt="견적 정밀 검토 리포트 샘플 — 과다 청구 의심 항목, 누락 공종, 계약서 독소조항을 A4 1장으로 정리한 예시" loading="lazy">
           <span class="sample__zoom">🔍 크게 보기</span>
         </figure>
 
@@ -560,7 +631,7 @@
           <p class="eyebrow">샘플 리포트 미리보기</p>
           <h3>결과물은 <span class="gold">A4 1장</span>과 <span class="gold">질의 체크리스트</span>입니다.<br>읽을 것이 아니라, 확인할 것입니다.</h3>
           <p>
-            실제 발송본과 같은 양식의 샘플입니다. 100평 일반 철골조 공장 신축 견적서를 예시로 진단한 내용이며
+            실제 발송본과 같은 양식의 <b>정밀 검토(유료)</b> 샘플입니다. 100평 일반 철골조 공장 신축 견적서를 예시로 진단한 내용이며
             (기준표 철골조 공장 100평 하 2억 7,000만·중 3억·상 3억 5,000만 원 기준),
             아래 네 가지가 한 장에 정리되고, 여기에 <b>업체별 질의 체크리스트</b>가 함께 붙습니다.
           </p>
@@ -571,6 +642,7 @@
             <li><b>계약 전 반드시 고칠 독소조항</b> — 조항 예시 · 왜 위험한가 · 이렇게 고친다</li>
             <li><b>업체별 질의 체크리스트</b> — 위에서 짚은 항목을 시공사에 그대로 물어볼 수 있는 질문지</li>
           </ul>
+          <p><b>무료 1차 진단</b>은 이 중 평당가 위치, 누락 의심 공종·과다 의심 항목(각 최대 3개), 시공사 질문 3개를 요약해 A4 1장으로 드립니다. 계약서 독소조항은 계약서를 함께 보는 도면·계약 대조(44만 원)에서 다룹니다.</p>
           <a class="btn btn--ghost btn--sm" href="#apply">내 견적서로 진단받기</a>
         </div>
       </div>
@@ -740,7 +812,7 @@
               <option>도면·계약 대조 (44만 원)</option>
               <option>별도 견적 문의 (물량 재산출·현장 실측 등)</option>
             </select>
-            <p aria-live="polite" id="reviewInfo">견적서 한 부를 보내 주세요. 빠졌거나 겹친 항목을 찾아 시공사에 물어볼 질문 최대 3개를 정리합니다. (현장당 1회)</p>
+            <p aria-live="polite" id="reviewInfo">견적서 한 부를 보내 주세요. 평당가 위치와 누락·과다 의심 항목(각 최대 3개), 시공사에 물어볼 질문 3개를 A4 1장으로 정리합니다. (현장당 1회)</p>
           </div>
           <p class="form-notice">
             <b>총 공사비 3,000만 원 이상, 시공사 견적서 또는 도면 보유 건을 우선 정밀 검토합니다.</b>
@@ -909,7 +981,7 @@
         </div>
         <div class="step">
           <h4>1장 리포트 회신</h4>
-          <p>3영업일 안에 과다 단가·누락 공종·독소조항을 A4 1장으로 정리하고, 시공사에 바로 물어볼 수 있는 업체별 질의 체크리스트를 함께 보내드립니다.</p>
+          <p>3영업일 안에 평당가 위치, 누락 의심 공종·과다 의심 항목(각 최대 3개), 시공사에 바로 물어볼 질문 3개를 A4 1장으로 정리해 보내드립니다.</p>
         </div>
       </div>
     </div>
@@ -926,7 +998,7 @@
       <div class="faq">
         <details>
           <summary>진단은 정말 무료인가요?</summary>
-          <p>1차 진단 리포트까지는 무료입니다. 리포트를 받으신 뒤 더 깊은 검토(업체별 비교·도면 대조)가 필요할 때만 별도로 안내드리고, 원하지 않으시면 거기서 끝납니다.</p>
+          <p>1차 진단 리포트(A4 1장)까지는 무료입니다. 평당가 위치와 누락·과다 의심 항목, 시공사 질문을 정리해 드리고, 전 항목 대조·업체별 비교·계약서 독소조항 검토가 필요할 때만 유료 검토를 안내드립니다. 원하지 않으시면 거기서 끝납니다.</p>
         </details>
         <details>
           <summary>견적서에 업체명이 보여도 되나요?</summary>
@@ -994,7 +1066,7 @@
 
     <div class="footer__legal">
       <p class="footer__tagline">계약하기 전, 건축주 편에서 한 번 더.</p>
-      <p class="footer__operator">운영: 바른건축견적연구소 | 시공·적산 실무 기반 건축 견적검증 | 문의: <a href="mailto:bareun.gyeonjeok@gmail.com">bareun.gyeonjeok@gmail.com</a></p>
+      <p class="footer__operator">운영: 바른건축견적연구소 (보네컴퍼니의 건축 견적 검토 브랜드) | 검토 책임자: 바름이 (건축기사 · 시공·적산 21년) | 전화: <a href="tel:010-8295-5727">010-8295-5727</a> | 문의: <a href="mailto:bareun.gyeonjeok@gmail.com">bareun.gyeonjeok@gmail.com</a></p>
       <p class="footer__biz">상호: 보네컴퍼니(Bonne Company) | 대표: 김지영 | 사업자등록번호: 489-38-01184 | 소재지: 부산광역시 수영구 수영로 759, 지하층 601호(수영동, 알파오피스텔)</p>
       <p>바른건축견적연구소는 건축주가 제출한 타사 견적서를 기준으로 시세·법령 대조를 통해 1차 진단서를 작성합니다. 계약·시공·하자에 대한 책임은 해당 시공사에 있으며, 본 진단은 법률 자문이나 감정평가를 대체하지 않습니다.</p>
       <p>© 2026 바른건축견적연구소. All rights reserved.</p>
@@ -1018,6 +1090,6 @@
   <span>카톡 상담</span>
 </a>
 
-<script src="assets/app.js?v=20261217g"></script>
+<script src="assets/app.js?v=20261217i"></script>
 </body>
 </html>
