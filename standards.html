@@ -379,7 +379,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">2. 지역 보정</p>
-        <h2>같은 도면이라도 지역에 따라<br>평당가가 15~20% 벌어집니다</h2>
+        <h2>같은 도면이라도 지역에 따라<br>평당가가 -3%에서 +20%까지 달라집니다</h2>
         <p>부산·울산·경남을 100% 기준으로 두고, 인건비·자재 물류비·장비 조달·현장 여건 차이를 보정률로 반영했습니다. 권역을 고르면 아래 모든 표의 평당가와 총액이 함께 바뀝니다.</p>
       </div>
 
@@ -441,7 +441,7 @@
             <h3>대구·경북·충청 <span class="region-note__rate">-3%</span></h3>
             <p class="region-note__spread">실무 형성 범위 -5~0%</p>
             <ul>
-              <li>인력 pool이 넉넉하고 부지 여유가 있어 가설·장비 비용이 낮게 잡힙니다.</li>
+              <li>인력 수급이 원활하고 부지 여유가 있어 가설·장비 비용이 낮게 잡힙니다.</li>
               <li>대구·경북은 철강·자재 유통이 가까워 자재비도 무난한 편입니다.</li>
             </ul>
             <p class="region-note__watch">현장 메모 — 충청 일부(천안·아산 등)는 수도권 자재·인력 영향을 받아 수도권에 가깝게 형성됩니다.</p>
@@ -1422,7 +1422,7 @@
                 <th scope="row">포함 범위</th>
                 <td data-label="하 · 실속형">철거·반출</td>
                 <td data-label="중 · 표준형">+ 원상복구 확인</td>
-                <td data-label="상 · 고급형">+ 확인서·감리 확인</td>
+                <td data-label="상 · 고급형">+ 완료 확인서·관리주체 확인</td>
               </tr>
               </tbody>
             </table>
@@ -1462,7 +1462,7 @@
             <div class="grade grade--high">
               <p class="grade__tag">상 <span>고급형</span></p>
               <p class="grade__price"><span data-won="350000">35만 원</span><span class="grade__unit">/평</span></p>
-              <p class="grade__desc">파일·지하 전면 철거에 감리, 인접 건물 보호·계측까지 넣습니다.</p>
+              <p class="grade__desc">파일·지하 전면 철거에 인접 건물 보호·계측까지 넣습니다.</p>
             </div>
           </div>
 
@@ -1507,14 +1507,14 @@
               <tr>
                 <th scope="row">인허가</th>
                 <td data-label="하 · 실속형">해체신고 대행</td>
-                <td data-label="중 · 표준형">+ 감리(비상주)</td>
-                <td data-label="상 · 고급형">+ 구조 검토·감리</td>
+                <td data-label="중 · 표준형">+ 해체계획서 작성</td>
+                <td data-label="상 · 고급형">+ 구조 안전 검토</td>
               </tr>
               </tbody>
             </table>
           </div>
 
-          <p class="std-panel__note"><b>확인할 점</b> 해체신고 대상 소규모 건축물 기준입니다. 지하 구조물·기초 철거와 석면 함유 자재 조사는 별도로 잡히는 경우가 많습니다.</p>
+          <p class="std-panel__note"><b>확인할 점</b> 해체신고 대상 소규모 건축물 기준입니다. 지하 구조물·기초 철거와 석면 함유 자재 조사는 별도로 잡히는 경우가 많습니다. 해체공사 감리자가 지정되면 감리비는 이 평당가에 포함되지 않고 건축주가 별도로 부담합니다.</p>
           <div class="std-photos std-photos--single">
               <figure class="std-photo std-photo--inline">
                 <img src="assets/types/type-11-demolish-small.jpg" alt="멸실철거·해체신고 대상 유형 대표 참고 이미지" loading="lazy" width="1200" height="800">
@@ -1543,12 +1543,12 @@
             <div class="grade grade--mid">
               <p class="grade__tag">중 <span>표준형</span></p>
               <p class="grade__price"><span data-won="400000">40만 원</span><span class="grade__unit">/평</span></p>
-              <p class="grade__desc">계획서 심의와 비상주 감리, 가설비계·방진막을 넣은 사양입니다.</p>
+              <p class="grade__desc">해체계획서 심의 대응과 가설비계·방진막을 넣은 사양입니다.</p>
             </div>
             <div class="grade grade--high">
               <p class="grade__tag">상 <span>고급형</span></p>
               <p class="grade__price"><span data-won="520000">52만 원</span><span class="grade__unit">/평</span></p>
-              <p class="grade__desc">상주 감리, 지하·파일 전면 철거, 진동·소음 관리까지 넣은 사양입니다.</p>
+              <p class="grade__desc">지하·파일 전면 철거와 진동·소음 관리, 인접 건물 계측까지 넣은 사양입니다.</p>
             </div>
           </div>
 
@@ -1585,10 +1585,10 @@
                 <td data-label="상 · 고급형">대형 가설, 야간·진동 관리</td>
               </tr>
               <tr>
-                <th scope="row">감리</th>
-                <td data-label="하 · 실속형">해체계획서</td>
-                <td data-label="중 · 표준형">비상주 감리</td>
-                <td data-label="상 · 고급형">상주 감리</td>
+                <th scope="row">해체계획서·인허가</th>
+                <td data-label="하 · 실속형">해체계획서 및 인허가 대행</td>
+                <td data-label="중 · 표준형">해체계획서 및 인허가 대행</td>
+                <td data-label="상 · 고급형">해체계획서 및 인허가 대행</td>
               </tr>
               <tr>
                 <th scope="row">인허가</th>
@@ -1600,7 +1600,7 @@
             </table>
           </div>
 
-          <p class="std-panel__note"><b>확인할 점</b> 1. 해체감리비는 건축주와 감리자 직접계약품목입니다. 상주·비상주 감리 지정과 현장 여건에 따라 별도 비용이 더해지며, 해체허가 대상은 계획서 심의 일정이 공사 기간을 정합니다.</p>
+          <p class="std-panel__note"><b>확인할 점</b> <b>해체감리비는 위 평당가에 포함되지 않습니다.</b> 허가권자가 지정한 감리자와 건축주가 직접 계약하는 항목으로, 상주·비상주 지정과 현장 여건에 따라 별도 비용이 더해집니다. 또한 해체허가 대상은 계획서 심의 일정이 공사 기간을 정합니다.</p>
           <div class="std-photos std-photos--single">
               <figure class="std-photo std-photo--inline">
                 <img src="assets/types/type-12-demolish-big.jpg" alt="멸실철거·해체허가 대상 유형 대표 참고 이미지" loading="lazy" width="1200" height="800">
@@ -1726,7 +1726,7 @@
                 <td data-label="하 · 실속형"><span data-won="300000">30만 원</span></td>
                 <td data-label="중 · 표준형"><span data-won="400000">40만 원</span></td>
                 <td data-label="상 · 고급형"><span data-won="520000">52만 원</span></td>
-                <td data-label="포함 기준" class="std-sum__basis">해체계획서 심의·감리비·가설비계 반영 (해체허가 대상 대규모)</td>
+                <td data-label="포함 기준" class="std-sum__basis">해체계획서 심의·가설비계 반영, 해체감리비 별도 (해체허가 대상 대규모)</td>
               </tr>
           </tbody>
         </table>
@@ -1921,7 +1921,7 @@
 
     <div class="footer__legal">
       <p class="footer__tagline">계약하기 전, 건축주 편에서 한 번 더.</p>
-      <p class="footer__operator">운영: 바른건축견적연구소 | 시공·적산 실무 기반 건축 견적검증 | 문의: <a href="mailto:bareun.gyeonjeok@gmail.com">bareun.gyeonjeok@gmail.com</a></p>
+      <p class="footer__operator">운영: 바른건축견적연구소 (보네컴퍼니의 건축 견적 검토 브랜드) | 검토 책임자: 바름이 (건축기사 · 시공·적산 21년) | 전화: <a href="tel:010-8295-5727">010-8295-5727</a> | 문의: <a href="mailto:bareun.gyeonjeok@gmail.com">bareun.gyeonjeok@gmail.com</a></p>
       <p class="footer__biz">상호: 보네컴퍼니(Bonne Company) | 대표: 김지영 | 사업자등록번호: 489-38-01184 | 소재지: 부산광역시 수영구 수영로 759, 지하층 601호(수영동, 알파오피스텔)</p>
       <p>이 페이지의 평당가는 2026년 12월 기준(시중노임 2026.9.1, 자재 2026.12)과 접수 견적 사례를 토대로 정리한 참고 기준이며, 정부 고시 단가나 법정 기준이 아닙니다. 실제 견적은 현장 진입로·지반·층고·인허가 조건에 따라 달라질 수 있습니다.</p>
       <p>바른건축견적연구소는 건축주가 제출한 타사 견적서를 기준으로 시세·법령 대조를 통해 1차 진단서를 작성합니다. 계약·시공·하자에 대한 책임은 해당 시공사에 있으며, 본 진단은 법률 자문이나 감정평가를 대체하지 않습니다.</p>
