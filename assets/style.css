@@ -4021,3 +4021,247 @@ body,
 /* 푸터 카카오톡 채널 줄 — 골드 톤으로만 살짝 강조 */
 .footer__kakao { color: var(--gold-deep) !important; font-weight: 700; }
 .footer__kakao:hover { color: var(--accent) !important; }
+
+/* =========================================================
+   운영자 소개 · 주요 이력 (2026-12-17)
+   신청 폼 바로 위 — "누가 보는지" 먼저 밝히는 섹션.
+   웜톤 유지: 아이보리→샌드 그라디언트 카드, 골드 포인트.
+   배경은 모두 background-image 그라디언트로도 깔아 강제 다크 반전을 막는다.
+   ========================================================= */
+
+.op {
+  padding: 30px 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background-color: #FFFDF9;
+  background-image: linear-gradient(155deg, #FFFFFF 0%, #FFFDF7 44%, #F4F0E7 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 760px) {
+  .op { padding: 46px 46px 40px; }
+}
+
+.op__head { max-width: 680px; margin: 0 0 28px; }
+
+.op__head h2 {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 3.2vw, 37px);
+  line-height: 1.26;
+  letter-spacing: -.035em;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.op__head p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.78;
+  color: var(--muted);
+}
+
+.op__head p b { color: var(--ink); font-weight: 700; }
+
+.op__body { display: grid; gap: 16px; }
+
+@media (min-width: 820px) {
+  .op__body { grid-template-columns: .8fr 1.2fr; gap: 20px; align-items: stretch; }
+}
+
+.op__profile,
+.op__history {
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background-color: #FFFFFF;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%);
+  box-shadow: var(--shadow-xs);
+}
+
+.op__years {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  color: var(--accent-deep);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.op__years b {
+  font-size: 48px;
+  line-height: .95;
+  font-variant-numeric: tabular-nums;
+}
+
+.op__years span { font-size: 17px; }
+
+.op__years-cap {
+  margin: 8px 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.6;
+  color: var(--ghost);
+}
+
+.op__facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.op__facts li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.op__facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.op__facts li b {
+  margin-right: 6px;
+  font-weight: 800;
+  color: var(--accent-deep);
+}
+
+.op__history h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.op__sites {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.op__sites li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.op__sites li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.op__site-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -.015em;
+  color: var(--ink-2);
+}
+
+.op__site-role {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #FEF7E8;
+  background-image: linear-gradient(180deg, #FEF7E8 0%, #FEF7E8 100%);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+.op__note {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ghost);
+  letter-spacing: -.01em;
+}
+
+.op__rule {
+  margin: 16px 0 0;
+  padding: 20px 22px 21px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px 16px 16px 4px;
+  background-color: #FDFBF7;
+  background-image: linear-gradient(135deg, #FDFBF7 0%, #F5F0E6 100%);
+}
+
+.op__rule h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.op__rule ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .op__rule ul { grid-template-columns: 1fr 1fr; gap: 8px 26px; }
+}
+
+.op__rule li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ink-2);
+  letter-spacing: -.01em;
+}
+
+.op__rule li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.op__rule li b {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* 푸터 사업자 정보 — 보네컴퍼니(Bonne Company) 표시 (2026-12-17) */
+.footer__biz {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: #4B5563;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+
+.footer__biz b { color: #1E242B; font-weight: 700; }
