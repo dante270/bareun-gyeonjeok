@@ -11,8 +11,8 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "standards.html"
-V_CSS = "20261216h"
-V_JS = "20261216c"
+V_CSS = "20261217b"
+V_JS = "20261217b"
 
 # ---------------------------------------------------------------- 지역 보정
 REGIONS = [
@@ -968,6 +968,8 @@ def build_doc() -> str:
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
 <meta name="theme-color" content="#FAF8F5">
+<meta name="darkreader-lock">
+<style>/* 첫 페인트부터 라이트 고정 — 휴대폰 다크 모드·강제 반전 방지 */html,body{{background:#FAF8F5;background-color:#FAF8F5;color:#1E242B;color-scheme:light only}}</style>
 <link rel="canonical" href="https://bareungyeonjeok.co.kr/standards.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 

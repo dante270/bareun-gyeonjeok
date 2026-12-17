@@ -5,7 +5,7 @@
 
 :root {
   /* 브라우저·웹뷰 강제 다크모드(Auto Dark) 반전 방지 — 이 문서는 라이트 전용 */
-  color-scheme: light only;
+  color-scheme: light only !important;
 
   /* Surface — 웜 아이보리 · 화이트 · 샌드 */
   --bg: #ffffff;
@@ -63,6 +63,17 @@ html {
   /* 다크모드에서도 배경이 뒤집히지 않도록 html·body 모두 명시적으로 칠한다 */
   color-scheme: light only;
   background-color: #FAF8F5;
+}
+
+/* ---------- 라이트 고정 (Light lock) ----------
+   안드로이드 크롬 Auto Dark·삼성인터넷 다크 모드·카톡/인스타 인앱 웹뷰의
+   강제 색 반전에서도 바탕은 웜 아이보리(#FAF8F5), 글자는 차콜(#1E242B)로 유지한다. */
+html,
+body {
+  background: #FAF8F5 !important;
+  background-color: #FAF8F5 !important;
+  color: #1E242B !important;
+  color-scheme: light only !important;
 }
 
 body {
