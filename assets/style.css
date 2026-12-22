@@ -4199,6 +4199,22 @@ body,
   letter-spacing: -.01em;
 }
 
+/* 운영 주체 안내 — 운영 총괄과 사업자(보네컴퍼니)의 관계 (2026-12-22) */
+.op__owner {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: #FBF8F2;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--ink-2);
+  letter-spacing: -.01em;
+  word-break: keep-all;
+}
+
+.op__owner b { color: var(--ink); font-weight: 800; }
+
 .op__rule {
   margin: 16px 0 0;
   padding: 20px 22px 21px;
