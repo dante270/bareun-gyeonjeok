@@ -1138,7 +1138,7 @@ def build_doc() -> str:
         <a href="index.html#apply">무료 진단 신청</a>
         <a href="https://www.instagram.com/bareun_gyeonjeok/" target="_blank" rel="noopener">인스타그램 @bareun_gyeonjeok</a>
         <a href="https://www.youtube.com/@bareun_gyeonjeok" target="_blank" rel="noopener">유튜브 @bareun_gyeonjeok</a>
-        <a href="mailto:bareun.gyeonjeok@gmail.com">bareun.gyeonjeok@gmail.com</a>
+        <a href="mailto:bonne.soft@gmail.com">bonne.soft@gmail.com</a>
       </div>
     </div>
 

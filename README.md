@@ -90,4 +90,4 @@ index.html?type=rc_house&area=150&region=busan#apply
 ## 문의 채널
 
 이 사이트는 브랜드명 `바른건축견적연구소`, 인스타 `@bareun_gyeonjeok`,
-메일 `bareun.gyeonjeok@gmail.com` 외의 정보를 노출하지 않습니다(중립성 유지).
+메일 `bonne.soft@gmail.com` 외의 정보를 노출하지 않습니다(중립성 유지).

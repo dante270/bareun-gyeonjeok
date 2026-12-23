@@ -17,7 +17,7 @@ const CONFIG = {
   // 최근 접수·검토 현황을 구글 시트 등에서 JSON(배열)으로 받아올 주소.
   // 비워 두면 아래 RECENT_REQUESTS에 직접 적은 '실제 확인 건'만 표시합니다.
   RECENT_REQUESTS_URL: '',
-  CONTACT_EMAIL: 'bareun.gyeonjeok@gmail.com',
+  CONTACT_EMAIL: 'bonne.soft@gmail.com',
   INSTAGRAM: 'bareun_gyeonjeok',
 };
 
@@ -471,11 +471,11 @@ if (form) {
 
     receiptNote.innerHTML = autoSent
       ? '<b>신청 내용은 접수되었습니다.</b> 받으신 견적서 사진·PDF를 카카오톡 채널 대화창에 보내주시면 바로 진단을 시작합니다. '
-        + '메일(<a href="mailto:bareun.gyeonjeok@gmail.com">bareun.gyeonjeok@gmail.com</a>)로 보내셔도 됩니다. '
+        + '메일(<a href="mailto:bonne.soft@gmail.com">bonne.soft@gmail.com</a>)로 보내셔도 됩니다. '
         + '업체명·대표자·연락처는 가리셔도 됩니다.'
       : '<b>[카톡으로 견적서 보내기]</b>를 눌러 채널 대화창에 <b>받으신 견적서 사진이나 PDF</b>를 보내 주세요. '
         + '[요약 복사]한 신청 내용을 함께 붙여넣으면 더 빠릅니다. '
-        + '메일로 보내실 때는 <a href="mailto:bareun.gyeonjeok@gmail.com">bareun.gyeonjeok@gmail.com</a> 로 보내 주세요. '
+        + '메일로 보내실 때는 <a href="mailto:bonne.soft@gmail.com">bonne.soft@gmail.com</a> 로 보내 주세요. '
         + '업체명·대표자·연락처는 가리셔도 진단에 문제 없습니다.';
 
     form.classList.add('is-off');
