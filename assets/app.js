@@ -387,7 +387,7 @@ function clearError() {
 
 function buildSummary(data, withNote) {
   const lines = [
-    `[바른건축견적연구소] ${data.service || '무료 1차 진단'}`,
+    `[바른건축견적연구소] ${data.service || '무료 1차 경고등 진단'}`,
     '',
     `· 이름/별칭 : ${data.name}`,
     `· 연락처 : ${data.phone}`,
@@ -422,7 +422,7 @@ if (form) {
       scale: fScale ? fScale.value : '',
       docs: pickedDocs(),
       amount: $('#fAmount').value.trim(),
-      service: document.getElementById('reviewKind')?.value || '무료 1차 진단',
+      service: document.getElementById('reviewKind')?.value || '무료 1차 경고등 진단',
       memo: fMemo.value.trim(),
     };
     const phoneDigits = normalizePhone(data.phone);
@@ -743,13 +743,15 @@ if (CONFIG.RECENT_REQUESTS_URL) {
   if (!select) return;
   const info=document.getElementById('reviewInfo');
   const guidance=[
-    '견적서 한 부를 보내 주세요. 평당가 위치와 누락·과다 의심 항목(각 최대 3개), 시공사에 물어볼 질문 3개를 A4 1장으로 정리합니다. (현장당 1회)',
-    '견적서 한 부와 내역(100행 이내)을 보내 주세요. 계산 오류·중복·비용 범위를 점검하고 질문 목록을 드립니다. 시범가 11만 원(VAT 포함).',
-    '같은 현장의 견적서 2부(합계 300행 이내)를 보내 주세요. 같은 조건으로 환산한 비교표와 업체별 질의서를 드립니다. 시범가 22만 원(VAT 포함).',
-    '견적서(최대 2부·300행)와 도면(10쪽), 계약서(15쪽)를 보내 주세요. 지정 3개 공종 이내에서 수량과 특약을 대조합니다. 시범가 44만 원(VAT 포함).',
+    '견적서 한 부를 보내 주세요. 평당가 위치(하·중·상)와 위험 신호 영역·개수(경고등)까지 A4 1장으로 정리해 드립니다. 항목별 차액·질문지·특약 문구는 유료 정밀 리포트에서 드립니다. (무료 · 현장당 1회)',
+    '정밀 견적 + 특약 방어(1부 기준) — 30만 원(VAT 별도). 견적서 1부와 내역을 보내 주세요. 누락·과다 항목별 차액표, 시공사 협상 질문지, 추가비 차단 특약 문구, 계약서 독소조항 점검을 A4 1장으로 드립니다.',
+    '2개사 비교 + 특약 방어 — 40만 원(VAT 별도). 같은 현장의 견적서 2부를 보내 주세요. 두 견적을 동일 기준으로 환산해 비교하고, 누락·과다 차액표·협상 질문지·추가비 차단 특약 문구·계약서 독소조항 점검까지 드립니다.',
+    '시공 중 현장 기성 검수(1회) — 40만 원(VAT 별도 · 부울경 기준). 기성금 지급 전 현장을 방문해 자재·규격을 대조하고 지급 판정서를 드립니다. 타 지역 출장비는 별도입니다.',
+    '시공 중 현장 기성 검수 3회 패키지(착공·골조·마감) — 100만 원(VAT 별도 · 부울경 기준). 회차별 현장 방문으로 자재·규격을 대조하고 지급 판정서를 드립니다. 타 지역 출장비는 별도입니다.',
+    '하자·분쟁 기술 리포트 — 80만 원~(VAT 별도 · 별도 협의). 도면·시방서·현장 사진을 대조한 기술 쟁점서를 작성합니다. 법률 자문·감정평가는 대체하지 않으며, 범위는 별도 협의합니다.',
     '전체 물량 재산출·현장 실측처럼 범위가 큰 검토는 자료를 본 뒤 별도 견적으로 안내합니다. 먼저 무엇을 확인하고 싶은지 적어 주세요.'
   ];
-  function update(){ info.textContent=guidance[select.selectedIndex]; }
+  function update(){ info.textContent=guidance[select.selectedIndex] || guidance[0]; }
   select.addEventListener('change', update);
   update();
   document.querySelectorAll('a[href="#apply"]').forEach(link=>link.addEventListener('click',()=>{

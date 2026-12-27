@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>바른건축견적연구소 | 건축주 공사비 계산 · 견적서 검증과 비교</title>
-<meta name="description" content="건축주 편에서 시공사 견적서의 평당가 위치와 누락·과다 의심 항목을 무료로 1차 진단해 드립니다.">
+<meta name="description" content="건축주 편에서 시공사 견적서의 평당가 위치와 위험 신호 영역·개수(경고등)까지 무료 1차 진단. 항목별 차액표·협상 질문지·추가비 차단 특약 문구는 유료 정밀 검토(30만 원·VAT 별도)에서 드립니다.">
 <meta name="color-scheme" content="light only">
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light">
@@ -22,7 +22,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="바른건축견적연구소">
 <meta property="og:title" content="시공사 견적서, 도장 찍기 전에 딱 1번만 팩트체크 받으세요">
-<meta property="og:description" content="평당가 위치 · 누락 의심 공종 · 과다 의심 항목과 시공사 질문을 A4 1장으로 무료 진단. 업체명은 가리고 보내셔도 됩니다.">
+<meta property="og:description" content="무료 1차 진단은 평당가 위치(하·중·상)와 위험 신호 영역·개수(경고등)까지. 항목별 차액·협상 질문지·특약 문구는 유료 정밀 검토에서 드립니다. 업체명은 가리고 보내셔도 됩니다.">
 <meta property="og:url" content="https://bareungyeonjeok.co.kr/">
 <meta property="og:image" content="https://bareungyeonjeok.co.kr/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -42,11 +42,23 @@
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "바른건축견적연구소",
-  "description": "건축주를 대신해 타사(시공사) 견적서의 과다 청구 단가, 누락 공종 추가금, 계약서 독소조항을 대조·진단하는 건축주 편 견적 검증 서비스 (1차 진단 무료).",
+  "description": "건축주를 대신해 타사(시공사) 견적서의 과다 청구 단가, 누락 공종 추가금, 계약서 독소조항을 대조·진단하는 건축주 편 견적 검증 서비스. 무료 1차 경고등 진단(평당가 위치·위험 신호 영역) 후 유료 정밀 견적·특약 방어(30만 원, VAT 별도)로 이어집니다.",
   "url": "https://bareungyeonjeok.co.kr/",
   "image": "https://bareungyeonjeok.co.kr/assets/og.png",
   "email": "bonne.soft@gmail.com",
   "areaServed": "KR",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "견적 검토 상품",
+    "itemListElement": [
+      {"@type": "Offer", "name": "무료 1차 경고등 진단", "price": "0", "priceCurrency": "KRW", "description": "평당가 위치(하·중·상)와 위험 신호 영역·개수(경고등) 안내 (현장당 1회)"},
+      {"@type": "Offer", "name": "정밀 견적 + 특약 방어 (1부 기준)", "price": "300000", "priceCurrency": "KRW", "description": "누락·과다 항목별 차액표, 시공사 협상 질문지, 추가비 차단 특약 문구, 계약서 독소조항 점검 (VAT 별도)"},
+      {"@type": "Offer", "name": "2개사 비교 + 특약 방어", "price": "400000", "priceCurrency": "KRW", "description": "2개사 동일 기준 비교 + 특약 방어 (VAT 별도)"},
+      {"@type": "Offer", "name": "시공 중 현장 기성 검수 (1회 · 부울경 기준)", "price": "400000", "priceCurrency": "KRW", "description": "기성금 지급 전 현장 방문 자재·규격 대조 및 지급 판정서 (VAT 별도, 타 지역 출장비 별도)"},
+      {"@type": "Offer", "name": "시공 중 현장 기성 검수 3회 패키지 (착공·골조·마감)", "price": "1000000", "priceCurrency": "KRW", "description": "회차별 현장 방문 자재·규격 대조 및 지급 판정서, 부울경 기준 (VAT 별도, 타 지역 출장비 별도)"},
+      {"@type": "Offer", "name": "하자·분쟁 기술 리포트", "price": "800000", "priceCurrency": "KRW", "description": "80만 원부터 · 별도 협의 (VAT 별도). 도면·시방서·현장 사진 대조 기술 쟁점서"}
+    ]
+  },
   "sameAs": ["https://www.instagram.com/bareun_gyeonjeok/", "https://www.youtube.com/@bareun_gyeonjeok"]
 }
 </script>
@@ -108,6 +120,38 @@ html{scroll-behavior:auto}
 .fair__list b{display:block;margin-bottom:6px;font-size:15.5px;color:#1E242B}
 .hero__slogan{margin:0 0 14px;font-size:16px;font-weight:800;color:#8A5A17;letter-spacing:-.02em;word-break:keep-all}
 .hero__lead{display:block;margin:0 0 7px;color:#1E242B;font-weight:600}
+/* V32 — 2026-12-27 확정 가격표 · 무료 1차 경고등 경계 · 샘플 Before/After */
+.review-grid .tier{display:inline-block;margin:0 0 2px;padding:3px 10px;border-radius:999px;background:var(--bg-tint);color:#4B5563;font-size:12.5px;font-weight:800;letter-spacing:.01em}
+.review-grid article.is-free{grid-column:1/-1;border-color:var(--accent-line);background:linear-gradient(180deg,#FFFDF8,#fff 72%)}
+.review-grid article.is-free .tier{background:#F5E9CF;color:#8A5A17}
+.review-grid article.is-free .price b{font-size:27px}
+.review-grid .prices{display:grid;gap:2px}
+.review-grid .prices .price{margin:0}
+.review-grid .price span{line-height:1.5}
+.ba{margin:34px 0 0;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-xs)}
+.ba__head h3{margin:6px 0 8px;font-size:clamp(20px,2.6vw,26px);line-height:1.4;letter-spacing:-.035em;font-weight:800;color:#1E242B;word-break:keep-all}
+.ba__head h3 .gold{color:#9A671F}
+.ba__sub{margin:0;font-size:15px;line-height:1.72;color:#474f58;word-break:keep-all}
+.ba__flow{display:grid;gap:12px;margin:20px 0 0}
+@media(min-width:860px){.ba__flow{grid-template-columns:1fr auto 1fr;align-items:stretch}.ba__arrow{align-self:center}}
+.ba__col{padding:18px 20px;border:1px solid var(--line-strong);border-radius:var(--radius-md);background:#fff;word-break:keep-all}
+.ba__col--after{border-color:var(--accent-line);background:#fffdf7}
+.ba__tag{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:999px;background:var(--bg-tint);color:#4B5563;font-size:12.5px;font-weight:800}
+.ba__col--after .ba__tag{background:#F5E9CF;color:#8A5A17}
+.ba__big{margin:0;font-size:24px;font-weight:800;letter-spacing:-.04em;color:#1E242B}
+.ba__list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px;line-height:1.6;color:#374151}
+.ba__list li{position:relative;padding-left:14px}
+.ba__list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#B47B2B}
+.ba__list b{color:#1E242B}
+.ba__list span{display:block;color:#4B5563;font-size:13.5px}
+.ba__note{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line-strong);font-size:13.5px;line-height:1.65;color:#4B5563}
+.ba__arrow{display:grid;place-items:center;font-size:22px;font-weight:800;color:#9A671F}
+.ba__clause{margin:18px 0 0;padding:16px 18px;border-radius:var(--radius-sm);border:1px solid #F0DFB8;background:#FFF8EA}
+.ba__clause-k{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.03em;color:#8A5A17}
+.ba__clause blockquote{margin:0;padding:0 0 0 12px;border-left:3px solid #B47B2B;font-size:15.5px;line-height:1.7;font-weight:600;color:#1E242B;word-break:keep-all}
+.ba__more{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:#4B5563}
+.ba__foot{margin:14px 0 0;font-size:13px;line-height:1.65;color:#4B5563;word-break:keep-all}
+@media(max-width:559px){.ba{padding:18px 16px}.ba__big{font-size:21px}.ba__col{padding:16px 14px}}
 </style>
 </head>
 
@@ -154,17 +198,17 @@ html{scroll-behavior:auto}
         <p class="hero__sub">
           <span class="hero__lead">막연한 불안감은 덜어드리고, 정확한 숫자만 남겨드립니다.</span>
           내 건물 적정 예산 가늠부터 타사 견적서의 빠진 공사·과다 단가까지, 직접 시공·적산·공무를 해온 실무자가 건축주 편에서 꼼꼼히 짚어드립니다.
-          전기 인입, 소방, 외부 포장처럼 나중에 별도 비용이 붙을 수 있는 항목도 찾아, 시공사에 물어볼 내용까지 정리해 드립니다.
+          전기 인입, 소방, 외부 포장처럼 나중에 별도 비용이 붙을 수 있는 항목까지, 정밀 검토에서 시공사에 물어볼 질문과 특약 문구로 정리해 드립니다.
         </p>
 
         <div class="paths">
           <a href="#calc"><b>견적서가 아직 없어요<em>대략 얼마 들지 막막해요</em></b><span>예산 계산하기 →</span></a>
-          <a href="#apply" data-review="0"><b>견적서 한 부를 받았어요<em>적정한 금액인지 궁금해요</em></b><span>무료 1차 진단 →</span></a>
-          <a href="#apply" data-review="2"><b>여러 견적을 비교하고 싶어요<em>어디가 맞는지 헷갈려요</em></b><span>22만 원 비교 검토 →</span></a>
+          <a href="#apply" data-review="0"><b>견적서 한 부를 받았어요<em>적정한 금액인지 궁금해요</em></b><span>무료 1차 경고등 진단 →</span></a>
+          <a href="#apply" data-review="2"><b>여러 견적을 비교하고 싶어요<em>어디가 맞는지 헷갈려요</em></b><span>40만 원 비교 검토 →</span></a>
         </div>
 
         <p class="hero__promise">
-          1차 진단은 무료입니다. 업체별 공사 범위와 사양을 맞춰 비교하는 정밀 검토는 <b style="white-space:nowrap">11만·22만·44만 원</b> 시범가로 먼저 안내드리고, 진행에 동의하실 때만 비용이 발생합니다.
+          무료 1차 진단은 <b>평당가 위치(하·중·상)와 위험 신호 영역·개수(경고등)</b>까지입니다. 항목별 차액표·시공사 협상 질문지·추가비 차단 특약 문구는 유료 정밀 검토(<b style="white-space:nowrap">30만 원부터 · VAT 별도</b>)에서 드립니다. 진행에 동의하실 때만 비용이 발생합니다.
         </p>
         <p><a href="#services" style="color:#78531d;text-decoration:underline">검토별 결과물과 비용 안내</a></p>
 
@@ -179,7 +223,7 @@ html{scroll-behavior:auto}
         <ul class="hero__stats">
           <li><a href="#checklist"><b>26항목</b><span>과다·누락 점검 항목</span></a></li>
           <li><b>3영업일</b><span>리포트 발송 기준</span></li>
-          <li><b>0원</b><span>1차 진단 비용</span></li>
+          <li><b>0원</b><span>무료 1차 경고등 진단</span></li>
         </ul>
       </div>
 
@@ -264,7 +308,7 @@ html{scroll-behavior:auto}
       <div class="section-head">
         <p class="eyebrow">검토 범위와 비용</p>
         <h2>계약 전에 무엇을 결정해야 하나요?</h2>
-        <p>견적서 한 부는 무료로 보고, 비교가 필요하면 11만·22만·44만 원으로 단계를 나눴습니다. 먼저 아래 비교 사례를 보시면 왜 조건을 맞춰야 하는지 바로 이해되실 겁니다.</p>
+        <p>무료 1차 진단은 평당가 위치(하·중·상)와 위험 신호 영역·개수(경고등)까지입니다. 항목별 차액·협상 질문지·특약 문구까지 필요하면 유료 정밀 검토(30만 원부터 · VAT 별도)로 이어집니다. 먼저 아래 비교 사례를 보시면 왜 조건을 맞춰야 하는지 바로 이해되실 겁니다.</p>
       </div>
 
       <div class="compare">
@@ -297,34 +341,48 @@ html{scroll-behavior:auto}
       </div>
 
       <div class="review-grid">
-        <article>
-          <p class="price"><b>0원</b><span>무료 1차 진단</span></p>
-          <h3>견적서에서 먼저 물어볼 것은?</h3>
-          <p>견적서 1부를 기준표와 대조해 평당가 위치(하·중·상)를 짚고, 누락 의심 공종·과다 의심 항목을 각각 최대 3개, 시공사에 물어볼 질문 3개를 A4 1장으로 정리합니다. 현장당 1회, 자료를 받은 뒤 3영업일 안에 보내드립니다.</p>
-          <a href="#apply" data-review="0" class="btn btn--primary">무료 진단 신청</a>
+        <article class="is-free">
+          <p class="tier">0 · 무료</p>
+          <p class="price"><b>0원</b><span>무료 1차 경고등 진단</span></p>
+          <h3>이 견적, 어디가 위험한가요?</h3>
+          <p>견적서 1부를 기준표와 대조해 <b>평당가 위치(하·중·상)</b>와 <b>위험 신호 영역·개수(경고등)</b>까지 A4 1장으로 알려드립니다. 항목별 차액·시공사 협상 질문지·추가비 차단 특약 문구는 유료 정밀 리포트에서 드립니다. 현장당 1회, 자료를 받은 뒤 3영업일 안에 보내드립니다.</p>
+          <a href="#apply" data-review="0" class="btn btn--primary">무료 1차 경고등 신청</a>
         </article>
         <article>
-          <p class="price"><b>11만 원</b><span>견적 1부 검토</span></p>
-          <h3>받은 견적에 빠진 공사가 있나요?</h3>
-          <p>내역 100행 이내를 기준으로 계산 오류·중복·비용 범위를 점검하고, 항목별 질문 목록을 드립니다.</p>
-          <a href="#apply" data-review="1" class="btn btn--line">11만 원 검토 신청</a>
+          <p class="tier">1 · 견적 1부 기준</p>
+          <p class="price"><b>30만 원</b><span>VAT 별도</span></p>
+          <h3>빠진 공사·과한 단가, 얼마인가요?</h3>
+          <p>견적서 1부를 26항목 기준으로 대조해 <b>누락·과다 항목별 차액표</b>, <b>시공사 협상 질문지</b>, <b>추가비 차단 특약 문구</b>, <b>계약서 독소조항 점검</b>을 한 장으로 정리합니다.</p>
+          <a href="#apply" data-review="1" class="btn btn--line">정밀 견적 + 특약 방어 신청</a>
         </article>
         <article>
-          <p class="price"><b>22만 원</b><span>2개사 견적 비교</span></p>
-          <h3>두 업체가 같은 범위로 계산했나요?</h3>
-          <p>합계 300행 이내의 두 견적서를 같은 조건으로 환산해 수량·단가 차이를 표로 정리하고, 업체별 질의서를 함께 드립니다.</p>
-          <a href="#apply" data-review="2" class="btn btn--line">22만 원 비교 신청</a>
+          <p class="tier">1+ · 2개사 비교</p>
+          <p class="price"><b>40만 원</b><span>VAT 별도</span></p>
+          <h3>두 업체, 같은 조건으로 계산했나요?</h3>
+          <p>같은 현장의 견적서 2부를 <b>동일 기준으로 환산해 비교</b>하고, 차액표·협상 질문지·추가비 차단 특약 문구·계약서 독소조항 점검(<b>특약 방어</b>)까지 함께 드립니다.</p>
+          <a href="#apply" data-review="2" class="btn btn--line">2개사 비교 + 특약 방어 신청</a>
         </article>
         <article>
-          <p class="price"><b>44만 원</b><span>도면·계약 대조</span></p>
-          <h3>계약 후 추가비용이 생길 수 있나요?</h3>
-          <p>견적 최대 2부(300행)·도면 10쪽·계약서 15쪽을 대조합니다. 지정한 3개 공종 이내에서 수량과 특약을 확인하고 검토표를 드립니다.</p>
-          <a href="#apply" data-review="3" class="btn btn--line">44만 원 대조 신청</a>
+          <p class="tier">2 · 시공 중</p>
+          <div class="prices">
+            <p class="price"><b>40만 원</b><span>1회 · 부울경 기준 · VAT 별도</span></p>
+            <p class="price"><b>100만 원</b><span>3회 패키지(착공·골조·마감) · VAT 별도</span></p>
+          </div>
+          <h3>기성금, 지금 줘도 되나요?</h3>
+          <p>기성금 지급 전 현장을 방문해 자재·규격을 도면·견적서와 대조하고 <b>지급 판정서</b>를 드립니다. 3회 패키지는 착공·골조·마감 시점에 진행하며, 타 지역 출장비는 별도입니다.</p>
+          <a href="#apply" data-review="3" class="btn btn--line">기성 검수 신청 (1회 40만 원 · 3회 100만 원)</a>
+        </article>
+        <article>
+          <p class="tier">3 · 하자·분쟁</p>
+          <p class="price"><b>80만 원~</b><span>VAT 별도 · 별도 협의</span></p>
+          <h3>하자·분쟁, 어디까지가 시공사 책임인가요?</h3>
+          <p>도면·시방서·현장 사진을 대조해 하자 원인과 책임 범위, 기술 쟁점을 정리한 <b>기술 쟁점서</b>를 작성합니다. 법률 자문·감정평가는 대체하지 않으며 범위는 별도 협의합니다.</p>
+          <a href="#apply" data-review="5" class="btn btn--line">하자·분쟁 기술 리포트 문의</a>
         </article>
       </div>
       <p class="review-cost">
-        <b>표기 금액은 VAT 포함 시범가입니다.</b><br>
-        전체 물량 재산출·현장 실측·법률 자문처럼 범위를 넘는 작업은 별도 견적으로 안내합니다. 신청 단계에서는 결제되지 않고, 자료를 확인한 뒤 검토 범위·총비용·결과물·납기를 먼저 알려드립니다. 진행에 동의하시면 결제 방법을 별도로 안내하며, 문의만으로 비용이 청구되지 않습니다.
+        <b>※ 모든 유료 금액은 부가세(VAT) 별도입니다.</b><br>
+        기성 검수는 부울경 기준이며 타 지역 출장비는 별도입니다. 전체 물량 재산출·현장 실측·법률 자문처럼 범위를 넘는 작업은 별도 견적으로 안내합니다. 신청 단계에서는 결제되지 않고, 자료를 확인한 뒤 검토 범위·총비용(부가세 별도)·결과물·납기를 먼저 알려드립니다. 진행에 동의하시면 결제 방법을 별도로 안내하며, 문의만으로 비용이 청구되지 않습니다.
       </p>
     </div>
   </section>
@@ -393,32 +451,32 @@ html{scroll-behavior:auto}
 
       <div class="ck26" id="checklist">
         <h3>견적서 점검 <span class="gold">26항목</span></h3>
-        <p class="ck26__lead">모든 견적서를 같은 순서, 같은 기준으로 봅니다. 항목 이름은 단순해 보여도, 적정한지는 현장 단가·시세 데이터와 대조해야 판단할 수 있습니다.</p>
+        <p class="ck26__lead">모든 견적서를 같은 순서, 같은 기준으로 봅니다. 항목 이름은 단순해 보여도, 적정한지는 현장 단가·시세 데이터와 대조해야 판단할 수 있습니다. 무료 1차 진단에서는 이 26항목을 같은 기준으로 훑어 <b>어느 영역에 위험 신호가 몇 개 있는지(경고등)</b>까지만 알려드리고, 항목별 차액·협상 질문지·특약 문구는 유료 정밀 검토에서 드립니다.</p>
         <div class="ck26__grid">
           <div class="ck26__grp">
-            <h4>A. 단가 과다 <b>9항목</b><small>무료 진단 포함</small></h4>
+            <h4>A. 단가 과다 <b>9항목</b><small>무료 1차 경고등</small></h4>
             <p class="ck26__ex">예: 레미콘 · H빔 · 판넬 단가 등</p>
             <p class="ck26__why">적정 여부는 실제 시공 현장 단가와 2026년 시중노임·자재 시세에 대조해야 판단됩니다.</p>
           </div>
           <div class="ck26__grp">
-            <h4>B. 수량·계산 <b>5항목</b><small>무료 진단 포함</small></h4>
+            <h4>B. 수량·계산 <b>5항목</b><small>무료 1차 경고등</small></h4>
             <p class="ck26__ex">예: 중복 계상 · 자재 할증률 등</p>
             <p class="ck26__why">내역서를 행 단위로 다시 계산해야 보이는 항목입니다.</p>
           </div>
           <div class="ck26__grp">
-            <h4>C. 누락 공종 <b>8항목</b><small>무료 진단 포함</small></h4>
+            <h4>C. 누락 공종 <b>8항목</b><small>무료 1차 경고등</small></h4>
             <p class="ck26__ex">예: 전기 인입 · 폐기물 처리 등</p>
-            <p class="ck26__why">빠졌는지보다 계약 뒤 <b>추가로 얼마가 드는지</b>가 핵심입니다. 예상 추가금까지 짚어 드립니다.</p>
+            <p class="ck26__why">빠졌는지보다 계약 뒤 <b>추가로 얼마가 드는지</b>가 핵심입니다. 무료 1차에서는 누락 위험 영역과 개수를 경고등으로 표시하고, 항목별 예상 추가금은 유료 정밀 검토에서 짚어 드립니다.</p>
           </div>
           <div class="ck26__grp">
-            <h4>D. 계약 조건 <b>4항목</b><small class="is-paid">계약서 검토 시</small></h4>
+            <h4>D. 계약 조건 <b>4항목</b><small class="is-paid">유료 정밀 검토</small></h4>
             <p class="ck26__ex">예: 물가변동 배제 특약 등</p>
-            <p class="ck26__why">계약서를 함께 보는 도면·계약 대조(44만 원)에서 확인합니다.</p>
+            <p class="ck26__why">계약서 독소조항 점검은 정밀 견적 + 특약 방어(30만 원 · VAT 별도)에서 확인합니다.</p>
           </div>
         </div>
         <div class="ck26__cta">
-          <p>무료 1차 진단은 A~C 22항목을 점검해, 누락 의심·과다 의심 항목을 각각 최대 3개와 시공사 질문 3개로 A4 1장에 정리해 드립니다.</p>
-          <a class="btn btn--primary" href="#apply" data-review="0">내 견적서 26항목 무료 점검 받기</a>
+          <p>무료 1차 진단은 A~C 22항목을 같은 기준으로 훑어, <b>평당가 위치(하·중·상)</b>와 <b>위험 신호 영역·개수(경고등)</b>까지만 A4 1장으로 알려드립니다. 항목별 차액·시공사 협상 질문지·추가비 차단 특약 문구는 유료 정밀 리포트에서 드립니다.</p>
+          <a class="btn btn--primary" href="#apply" data-review="0">내 견적서 무료 1차 경고등 받기</a>
         </div>
       </div>
     </div>
@@ -620,18 +678,62 @@ html{scroll-behavior:auto}
           <p>
             실제 발송본과 같은 양식의 <b>정밀 검토(유료)</b> 샘플입니다. 100평 일반 철골조 공장 신축 견적서를 예시로 진단한 내용이며
             (기준표 철골조 공장 100평 하 2억 7,000만·중 3억·상 3억 5,000만 원 기준),
-            아래 네 가지가 한 장에 정리되고, 여기에 <b>업체별 질의 체크리스트</b>가 함께 붙습니다.
+            아래 항목들이 한 장에 정리되고, 여기에 <b>업체별 질의 체크리스트</b>가 함께 붙습니다.
           </p>
           <ul class="check-list">
             <li><b>적정 시세 범위와 제출 총액 비교</b> — 얼마가 적정한지, 얼마나 초과했는지 숫자로</li>
             <li><b>과다 청구 의심 TOP 3</b> — 제출 단가 · 적정 시세 · 차이 금액과 소견</li>
             <li><b>빠진 추가금 위험 공종</b> — 누락 항목별 예상 추가금과 계약 전 요구 조치</li>
             <li><b>계약 전 반드시 고칠 독소조항</b> — 조항 예시 · 왜 위험한가 · 이렇게 고친다</li>
+            <li><b>추가비 차단 특약 문구</b> — 계약서에 그대로 넣을 수 있는 특약 문장</li>
             <li><b>업체별 질의 체크리스트</b> — 위에서 짚은 항목을 시공사에 그대로 물어볼 수 있는 질문지</li>
           </ul>
-          <p><b>무료 1차 진단</b>은 이 중 평당가 위치, 누락 의심 공종·과다 의심 항목(각 최대 3개), 시공사 질문 3개를 요약해 A4 1장으로 드립니다. 계약서 독소조항은 계약서를 함께 보는 도면·계약 대조(44만 원)에서 다룹니다.</p>
+          <p><b>무료 1차 진단(0원)</b>은 평당가 위치(하·중·상)와 위험 신호 영역·개수(경고등)까지입니다. 위 차액표·협상 질문지·추가비 차단 특약 문구·계약서 독소조항 점검은 유료 <b>정밀 견적 + 특약 방어</b>(30만 원 · VAT 별도)에 포함됩니다.</p>
           <a class="btn btn--ghost btn--sm" href="#apply">내 견적서로 진단받기</a>
         </div>
+      </div>
+
+      <!-- V32 — 무료 1차 경고등 → 유료 정밀 검토·특약 방어 (Before / After) -->
+      <div class="ba" id="beforeAfter">
+        <div class="ba__head">
+          <p class="eyebrow">무료 1차 경고등 → 유료 정밀 검토 · 예시</p>
+          <h3>무료 1차에서 <span class="gold">경고등 4건</span>을 잡고,<br>정밀 검토·특약으로 <span class="gold">추가비 약 2,400만 원</span>을 막았습니다</h3>
+          <p class="ba__sub">무료 1차 진단은 ‘어디가 위험한지’까지만 알려드립니다. ‘얼마가 다른지, 어떻게 물어보고 어떻게 막을지’는 유료 정밀 검토에서 드립니다. 같은 견적서를 무료 1차와 유료 정밀 검토로 각각 본 예시입니다.</p>
+        </div>
+
+        <div class="ba__flow">
+          <div class="ba__col ba__col--before">
+            <span class="ba__tag">BEFORE · 무료 1차 경고등 (0원)</span>
+            <p class="ba__big">경고등 4건 탐지</p>
+            <ul class="ba__list">
+              <li><b>경고등 1 · 평당가 위치 ‘상’</b><span>평당 425만 원 · 적정 범위(295~350만 원) 상단보다 +21%</span></li>
+              <li><b>경고등 2 · 단가 과다 의심 3개 영역</b><span>철골(H빔) 자재·가공 · 바닥 에폭시 · 지붕·벽체 판넬</span></li>
+              <li><b>경고등 3 · 누락 위험 4개 영역</b><span>한전 전기 인입 · 부지 토목 · 폐기물 처리 · 소방</span></li>
+              <li><b>경고등 4 · 계약서 특약 위험 2건</b><span>물가변동 배제 · 지체상금 일방 부담</span></li>
+            </ul>
+            <p class="ba__note">여기까지가 무료입니다. 항목별 차액·질문지·특약 문구는 이 단계에서 나오지 않습니다.</p>
+          </div>
+          <div class="ba__arrow" aria-hidden="true">→</div>
+          <div class="ba__col ba__col--after">
+            <span class="ba__tag">AFTER · 정밀 견적 + 특약 방어 (30만 원 · VAT 별도)</span>
+            <p class="ba__big">추가비 약 2,400만 원 방어</p>
+            <ul class="ba__list">
+              <li><b>누락·과다 항목별 차액표</b><span>상위 3개 항목 과다 청구 차액 4,045만~4,553만 원 + 조정 요청 근거</span></li>
+              <li><b>누락 공종 4건</b><span>최대 5,000만 원 예상 추가금 → 계약 전 포함·특약 조건</span></li>
+              <li><b>추가비 차단 특약 문구 5개 · 계약서 독소조항 수정 문구 2건</b></li>
+              <li><b>시공사 협상 질문지 12개</b><span>그대로 물어보면 되는 질문으로 정리</span></li>
+            </ul>
+            <p class="ba__note">조정 합의와 특약 반영으로 실제 방어한 추가비 <b>약 2,400만 원</b> (차액 전액이 조정된 것이 아니라 실제 합의된 금액 기준).</p>
+          </div>
+        </div>
+
+        <div class="ba__clause">
+          <p class="ba__clause-k">추가비 차단 특약 문구 말보기 — 1줄</p>
+          <blockquote>“도면·시방서에 포함된 공사로서 견적서에 빠진 항목은 계약금액에 포함된 것으로 보며, 발주자의 서면 승인 없는 추가 공사비는 청구할 수 없다.”</blockquote>
+          <p class="ba__more">나머지 특약 문구 4개와 시공사 협상 질문지 12개는 유료 리포트에 포함됩니다.</p>
+        </div>
+
+        <p class="ba__foot">※ 위 숫자는 위 샘플 리포트(100평 철골조 공장 신축 · 제출 4억 2,500만 원 예시) 기준의 가상 재구성 사례이며, 실제 금액은 현장·견적서에 따라 달라집니다.</p>
       </div>
     </div>
   </section>
@@ -798,13 +900,15 @@ html{scroll-behavior:auto}
           <div class="field">
             <label for="reviewKind">검토 종류</label>
             <select id="reviewKind" name="service" aria-describedby="reviewInfo">
-              <option>무료 1차 진단 (0원)</option>
-              <option>견적 1부 검토 (11만 원)</option>
-              <option>2개사 견적 비교 (22만 원)</option>
-              <option>도면·계약 대조 (44만 원)</option>
+              <option>0. 무료 1차 경고등 진단 (0원)</option>
+              <option>1. 정밀 견적 + 특약 방어 · 1부 기준 (30만 원 · VAT 별도)</option>
+              <option>1+. 2개사 비교 + 특약 방어 (40만 원 · VAT 별도)</option>
+              <option>2. 시공 중 현장 기성 검수 · 1회 (40만 원 · VAT 별도)</option>
+              <option>2. 시공 중 현장 기성 검수 · 3회 패키지 (100만 원 · VAT 별도)</option>
+              <option>3. 하자·분쟁 기술 리포트 (80만 원~ · VAT 별도 · 별도 협의)</option>
               <option>별도 견적 문의 (물량 재산출·현장 실측 등)</option>
             </select>
-            <p aria-live="polite" id="reviewInfo">견적서 한 부를 보내 주세요. 평당가 위치와 누락·과다 의심 항목(각 최대 3개), 시공사에 물어볼 질문 3개를 A4 1장으로 정리합니다. (현장당 1회)</p>
+            <p aria-live="polite" id="reviewInfo">견적서 한 부를 보내 주세요. 평당가 위치(하·중·상)와 위험 신호 영역·개수(경고등)까지 A4 1장으로 정리해 드립니다. 항목별 차액·질문지·특약 문구는 유료 정밀 리포트에서 드립니다. (무료 · 현장당 1회)</p>
           </div>
           <p class="form-notice">
             <b>총 공사비 3,000만 원 이상, 시공사 견적서 또는 도면 보유 건을 우선 정밀 검토합니다.</b>
@@ -973,7 +1077,7 @@ html{scroll-behavior:auto}
         </div>
         <div class="step">
           <h4>1장 리포트 회신</h4>
-          <p>3영업일 안에 평당가 위치, 누락 의심 공종·과다 의심 항목(각 최대 3개), 시공사에 바로 물어볼 질문 3개를 A4 1장으로 정리해 보내드립니다.</p>
+          <p>3영업일 안에 평당가 위치(하·중·상)와 위험 신호 영역·개수(경고등)를 A4 1장으로 정리해 보내드립니다. 여기까지 무료이고, 항목별 차액·협상 질문지·특약 문구는 유료 정밀 검토로 이어집니다.</p>
         </div>
       </div>
     </div>
@@ -990,7 +1094,15 @@ html{scroll-behavior:auto}
       <div class="faq">
         <details>
           <summary>진단은 정말 무료인가요?</summary>
-          <p>1차 진단 리포트(A4 1장)까지는 무료입니다. 평당가 위치와 누락·과다 의심 항목, 시공사 질문을 정리해 드리고, 전 항목 대조·업체별 비교·계약서 독소조항 검토가 필요할 때만 유료 검토를 안내드립니다. 원하지 않으시면 거기서 끝납니다.</p>
+          <p>네. 무료 1차 진단은 평당가 위치(하·중·상)와 위험 신호 영역·개수(경고등)까지 A4 1장으로 정리해 드리고 비용은 0원입니다. 항목별 차액표·시공사 협상 질문지·추가비 차단 특약 문구·계약서 독소조항 점검까지 필요하실 때만 유료 정밀 검토(정밀 견적 + 특약 방어 30만 원 · VAT 별도부터)를 안내드립니다. 원하지 않으시면 무료 진단에서 끝납니다.</p>
+        </details>
+        <details>
+          <summary>무료 1차 진단과 유료 정밀 검토는 무엇이 다른가요?</summary>
+          <p>무료 1차 진단은 “어디가 위험한지”까지입니다. 평당가 위치와 위험 신호 영역·개수(경고등)만 알려드리고, 항목별 차액·협상 질문지·특약 문구는 드리지 않습니다. 유료 정밀 검토는 “얼마가 다른지, 무엇을 물어보고 어떻게 막을지”까지 드립니다. 누락·과다 항목별 차액표, 시공사 협상 질문지, 추가비 차단 특약 문구, 계약서 독소조항 점검입니다.</p>
+        </details>
+        <details>
+          <summary>유료 검토 비용은 얼마인가요?</summary>
+          <p>모든 유료 금액은 부가세(VAT) 별도입니다. 1부 기준 정밀 견적 + 특약 방어 30만 원, 2개사 비교 + 특약 방어 40만 원, 시공 중 현장 기성 검수 1회 40만 원·3회 패키지(착공·골조·마감) 100만 원(부울경 기준 · 타 지역 출장비 별도), 하자·분쟁 기술 리포트 80만 원~(별도 협의)입니다. 신청 단계에서는 결제되지 않고, 자료를 확인한 뒤 총비용을 먼저 안내드립니다.</p>
         </details>
         <details>
           <summary>견적서에 업체명이 보여도 되나요?</summary>
@@ -1082,6 +1194,6 @@ html{scroll-behavior:auto}
   <span>카톡 상담</span>
 </a>
 
-<script src="assets/app.js?v=20261217i"></script>
+<script src="assets/app.js?v=20261227a"></script>
 </body>
 </html>
